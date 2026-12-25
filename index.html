@@ -433,6 +433,9 @@ input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
 .tru{margin-left:12px;font-size:.88em}.mdl{font-size:13px;color:var(--muted)}.gk.p i{background:#5f8fb0}
 .coder textarea{flex:1;min-width:0;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:var(--fg);padding:9px 13px;font:inherit;font-size:16px;resize:vertical}.coder{align-items:flex-start}
 @media (max-width:760px){.tru{display:block;margin:0}.mdl{font-size:12px}.stage:not(.town) #oldb:not([hidden]){display:grid;grid-template-columns:1fr 38px;gap:2px 8px;padding:7px 8px 11px 16px}#oldb .btn.acc{grid-row:2;justify-self:start}.helpin{padding:22px 20px}.helpin li{font-size:16px}}
+.play.paused{position:relative}.play.paused::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--accent) var(--d,0%),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+#views .wait{opacity:.55}
+.stage.asia #m-city{display:none}
 </style>
 </head><body>
 
@@ -2746,7 +2749,7 @@ const T = {
  glGone:{th:"ภาพ 3 มิติหยุดทำงาน เครื่องอาจใช้หน่วยความจำเกิน รอบที่เล่นอยู่เก็บไว้ให้แล้ว",en:"The 3D picture stopped, probably out of graphics memory. Your run is saved."},glAgain:{th:"เปิดใหม่แบบประหยัด",en:"Reopen with light graphics"},
  hpT:{th:"เล่นยังไง",en:"How it works"},hp1:{th:"เลือกโรค แตะจังหวัดที่จะเริ่ม แล้วกดปล่อยเชื้อ",en:"Pick a disease, tap a province to start in, and start the outbreak."},hp2:{th:"กดมาตรการเพื่อสู้กับโรค เส้นประบนกราฟคือถ้าไม่ทำอะไรเลย",en:"Use measures against it. The dashed line shows what happens without them."},hp3:{th:"ลากเส้นเวลาด้านล่างกลับไปวันก่อน แล้วกดเล่นเพื่อลองใหม่",en:"Drag the time line back to an earlier day and press play to try again."},
  hpN:{th:"ตัวเลขมาจากแบบจำลองเพื่อการเรียนรู้ ปรับให้ใกล้ยอดจริงของทั้งประเทศ ไม่ใช่ของแต่ละจังหวัด ใช้พยากรณ์หรือตัดสินใจเรื่องสุขภาพไม่ได้",en:"The numbers come from a model for learning, tuned to national totals, not to each province. Do not use them as a forecast or for health decisions."},hpR:{th:"“ผู้ป่วยรายงาน” คือคนที่ถูกบันทึกในระบบ น้อยกว่าคนติดเชื้อจริงเสมอ",en:"“Reported” cases are those entered in the health system, always fewer than all infections."},
- hpS:{th:"ที่มาของข้อมูล",en:"Sources"},hpC:{th:"แผนที่ ถนน ตึก แม่น้ำ: © OpenStreetMap contributors (ODbL) · ความสูงพื้นดินและภาพโลก: NASA · ขอบเขตประเทศ: Natural Earth · ผู้ป่วยรายจังหวัด: TRENDS-Thai (CC BY 4.0) จากระบบ 506 กรมควบคุมโรค · แหล่งอื่นอยู่ในหน้าข้อมูลจริง · ภาพ 3 มิติ: three.js (MIT)",en:"Map, roads, buildings, rivers: © OpenStreetMap contributors (ODbL) · Elevation and world image: NASA · Country shapes: Natural Earth · Provincial cases: TRENDS-Thai (CC BY 4.0), from the Thai DDC's 506 system · Others are listed under Real data · 3D: three.js (MIT)"},hpGo:{th:"เริ่มเลย",en:"Let's go"},
+ hpS:{th:"ที่มาของข้อมูล",en:"Sources"},hpC:{th:"แผนที่ ถนน ตึก แม่น้ำ: © OpenStreetMap contributors (ODbL) · ความสูงพื้นดินและภาพโลก: NASA · ขอบเขตประเทศ: Natural Earth · ระดับเอเชีย: OpenDengue (CC BY 4.0), WHO, Our World in Data, World Bank, Wikidata · ผู้ป่วยรายจังหวัด: TRENDS-Thai (CC BY 4.0) จากระบบ 506 กรมควบคุมโรค · แหล่งอื่นอยู่ในหน้าข้อมูลจริง · ภาพ 3 มิติ: three.js (MIT)",en:"Map, roads, buildings, rivers: © OpenStreetMap contributors (ODbL) · Elevation and world image: NASA · Country shapes: Natural Earth · Asia: OpenDengue (CC BY 4.0), WHO, Our World in Data, World Bank, Wikidata · Provincial cases: TRENDS-Thai (CC BY 4.0), from the Thai DDC's 506 system · Others are listed under Real data · 3D: three.js (MIT)"},hpGo:{th:"เริ่มเลย",en:"Let's go"},
  sRising:{th:"ยอดยังเพิ่มอยู่",en:"Still rising"},shT:{th:"ช่วงป่วยมากสุด",en:"The peak came"},shLate:{th:"ช้าลง # วัน",en:"# days later"},shLow:{th:"เบาลง #%",en:"#% lower"},shAnd:{th:" และ",en:" and "},shSame:{th:"แต่ยอดรวมแทบไม่ลด มาตรการสั้น ๆ มักแค่เลื่อนการระบาดออกไป",en:"The total hardly changed: short measures mostly delay an outbreak."},
  sPeak:{th:"ช่วงป่วยมากสุด",en:"Peak"},perDay:{th:"คน/วัน",en:"a day"},sFrom:{th:"เริ่มที่",en:"started in"},allTh:{th:"ทั่วประเทศ",en:"nationwide"},sumNone:{th:"เริ่มการระบาดก่อน แล้วผลจะขึ้นที่นี่",en:"Start an outbreak and its results appear here."},
  sWhat:{th:"ผลของมาตรการ",en:"What the measures did"},sNoAct:{th:"รอบนี้ยังไม่ได้ใช้มาตรการ ลองลากเส้นเวลาย้อนไปช่วงต้น แล้วสั่งมาตรการดูว่าต่างกันแค่ไหน",en:"No measures used in this run. Drag the time line back to an early day and try one."},sTop:{th:"จังหวัดที่ป่วยมากสุด (คน)",en:"Most cases, by province"},
@@ -2754,7 +2757,7 @@ const T = {
  sKept:{th:"ผลที่เก็บไว้",en:"Kept results"},sKeptNo:{th:"ยังไม่มี ผลที่เก็บจะอยู่ในเครื่องนี้เท่านั้น",en:"None yet. They stay on this device only."},sCode:{th:"มีรหัสผลจากเพื่อน วางที่นี่",en:"Got a result code? Paste it here"},sOpen:{th:"เปิด",en:"Open"},sDel:{th:"ลบผลนี้",en:"Delete this result"},sBad:{th:"รหัสนี้ใช้ไม่ได้ ลองคัดลอกมาใหม่ทั้งบรรทัด",en:"This code does not work. Copy the whole line again."},
  sOk:{th:"เก็บแล้ว",en:"Kept"},sFail:{th:"เบราว์เซอร์นี้ไม่ให้เก็บข้อมูล ใช้คัดลอกรหัสแทนได้",en:"This browser does not allow saving. Copy the code instead."},sCopied:{th:"คัดลอกแล้ว วางส่งให้เพื่อนได้เลย",en:"Copied. Paste it to share."},sCopyBy:{th:"คัดลอกเองได้จากช่องด้านล่าง",en:"Copy it from the box below."},sCodeIs:{th:"รหัสผล:",en:"Result code:"},sPicOk:{th:"บันทึกรูปแล้ว",en:"Picture saved"},sPicBy:{th:"กดค้างหรือคลิกขวาที่รูปเพื่อบันทึก",en:"Long-press or right-click the picture to save it."},
  hNow:{th:"ป่วยตอนนี้",en:"Sick now"},hCum:{th:"สะสม",en:"Total"},hNowU:{th:"ต่อแสนคน",en:"per 100k"},hCumU:{th:"คน",en:"cases"},hPast:{th:"ผ่านช่วงหนักแล้ว",en:"Past the worst"},hNone:{th:"ไม่มีข้อมูล",en:"No data"},hReal:{th:"ผู้ป่วยเฉลี่ยต่อปี 2016–2025",en:"Mean cases a year, 2016–2025"},hBy:{th:"สีแผนที่",en:"Map colours"},
- modelV:{th:"ค่าของแบบจำลอง",en:"Model constants"},cmpPick:{th:"โรคที่ 2",en:"Second disease"},spdS:{th:"ช้า",en:"Slow"},spdN:{th:"ปกติ",en:"Mid"},spdF:{th:"เร็ว",en:"Fast"},
+ modelV:{th:"ค่าของแบบจำลอง",en:"Model constants"},cmpPick:{th:"โรคที่ 2",en:"Second disease"},spdS:{th:"ช้า",en:"Slow"},spdN:{th:"ปกติ",en:"Mid"},spdF:{th:"เร็ว",en:"Fast"},rateS:{th:"5 วินาที = 1 วัน",en:"5 seconds = 1 day"},rateN:{th:"1 วินาที = 1 วัน",en:"1 second = 1 day"},rateF:{th:"1 วินาที = 5 วัน",en:"1 second = 5 days"},
  provAll:{th:"แตะจังหวัดบนแผนที่เพื่อดูตัวเลขของจังหวัดนั้น มีครบ 77 จังหวัด",en:"Tap a province on the map for its number. All 77 are included."},provGrey:{th:"โรคนี้ยังไม่มีข้อมูลรายจังหวัดที่ยืนยันได้ แผนที่จึงเป็นสีเทา ไม่ได้แปลว่าไม่มีผู้ป่วย",en:"No verified provincial figures for this disease, so the map is grey. That does not mean there are no cases."},zoom3d:{th:"ดูทั้งจังหวัดแบบ 3D",en:"See the whole province in 3D"},zoomHint:{th:"ซูมเข้าไปตรงไหนก็ได้ ถนน ทุ่งนา แหล่งน้ำ และตึกจะค่อย ๆ โหลดขึ้นมา",en:"Zoom in anywhere: roads, fields, water and buildings load as you get closer."},cityLoad:{th:"กำลังโหลดเมืองจริงจาก OpenStreetMap",en:"Loading the real town from OpenStreetMap"},enterCity:{th:"ดูในระดับเมือง",en:"Zoom to town"},lockHere:{th:"ปิดจังหวัด",en:"Lock down"},sprayHere:{th:"พ่นยาที่นี่",en:"Spray here"},
  pop:{th:"ประชากร (ประมาณ)",en:"Population (approx.)"},per100k:{th:"รายงานสะสมต่อแสนคน (แบบจำลอง)",en:"Reported per 100k (model)"},
  source:{th:"แหล่งที่มาของเชื้อ",en:"Source"},route:{th:"การติดต่อ",en:"Transmission"},inc:{th:"ระยะฟักตัว",en:"Incubation"},infp:{th:"ระยะแพร่เชื้อ",en:"Infectious period"},
@@ -2778,19 +2781,19 @@ const T = {
 const MONTHS={th:["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
 
 let lang="th", mode="sim", dzA=D[0], dzB=D[4], running=false, started=false, selected=null, seedIdx=null, soundOn=true;
-const params={r0:3,vac:0,prev:0,mob:8,spd:8,imp:true,impScale:1};
-const t=k=>(T[k]||{})[lang]||k;
+const params={r0:3,vac:0,prev:0,mob:8,spd:1,imp:true,impScale:1};
+let SCOPE="th",AQ=null;const TA={};const t=k=>((SCOPE==="as"&&TA[k])||T[k]||{})[lang]||k;
 const nm=d=>d[lang];
-const pname=n=>lang==="th"?(TH[n]||n):n.replace(" Metropolis","");
+const pname=n=>AN[n]?AN[n][lang]:lang==="th"?(TH[n]||n):n.replace(" Metropolis","");
 const fmt=n=>Math.round(n).toLocaleString(lang==="th"?"th-TH":"en-US");
 const fmtK=n=>{n=Math.round(n);if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1)+"M";if(n>=1e4)return Math.round(n/1e3)+"k";return fmt(n)};
 const $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 /* ================= model ================= */
-const P = PROV.map(p=>({...p,N:(POP[p.n]||500)*1000}));
-const NP=P.length, IDX={};P.forEach((p,i)=>IDX[p.n]=i);
-const W=[];
+let P = PROV.map(p=>({...p,N:(POP[p.n]||500)*1000}));
+let NP=P.length, IDX={};P.forEach((p,i)=>IDX[p.n]=i);
+let W=[];
 for(let i=0;i<NP;i++){const row=new Float64Array(NP);let s=0;
   for(let j=0;j<NP;j++){if(i===j)continue;const dx=(P[i].c[0]-P[j].c[0])*.97,dy=P[i].c[1]-P[j].c[1];row[j]=P[j].N/(dx*dx+dy*dy+.3);s+=row[j]}
   for(let j=0;j<NP;j++)row[j]/=s;W.push(row)}
@@ -2800,8 +2803,8 @@ function binom(n,p){if(n<=0||p<=0)return 0;if(p>=1)return n;if(n<40){let k=0;for
 const sum=a=>{let s=0;for(const x of a)s+=x;return s};
 function day0(d){return d.amp?((d.peak-(d.lead||90))%365+365)%365:0}
 function season(d,day){return d.amp?1+d.amp*Math.cos(2*Math.PI*(day+day0(d)-d.peak)/365):1}
-function riskW(d,i){const n=P[i].n;if(d.risk==="north")return NORTH_NE.includes(n)?2.2:.6;if(d.risk==="flag")return (d.flag||[]).includes(n)?4:1;return 1}
-function defaultSeed(d){const hs=Object.keys(d.hot||{}).concat(d.flag||[]);return hs.length?IDX[hs[0]]:IDX["Bangkok Metropolis"]}
+function riskW(d,i){if(i>76)return 1;const n=P[i].n;if(d.risk==="north")return NORTH_NE.includes(n)?2.2:.6;if(d.risk==="flag")return (d.flag||[]).includes(n)?4:1;return 1}
+function defaultSeed(d){if(SCOPE==="as")return d.id==="covid"?IDX["CHN Hubei"]:IDX["Bangkok Metropolis"];const hs=Object.keys(d.hot||{}).concat(d.flag||[]);return hs.length?IDX[hs[0]]:IDX["Bangkok Metropolis"]}
 
 let active=[], cdUntil={}, simDay=0;   // measures shared by all sims
 function makeSim(d,p,seed){
@@ -2814,23 +2817,24 @@ function makeSim(d,p,seed){
 function measureMods(d){
   let G=1;const Lb=new Float64Array(NP).fill(1),Lm=new Float64Array(NP).fill(1);let vax=false,dog=0;
   for(const a of active){const m=MEAS[a.k];if(!m.need(d))continue;
-    if(a.k==="spray"){if(a.prov!=null)Lb[a.prov]*=.35;else G*=m.g}
-    else if(a.k==="lock"){Lb[a.prov]*=.6;Lm[a.prov]*=.1}
+    if(a.k==="spray"){if(a.prov!=null)same(a.prov,q=>Lb[q]*=.35);else G*=m.g}
+    else if(a.k==="lock")same(a.prov,q=>{Lb[q]*=.6;Lm[q]*=.1})
     else if(a.k==="vax")vax=true;else if(a.k==="dogvax")dog=.35;else if(m.g)G*=m.g}
   return {G,Lb,Lm,vax,dog};
 }
 function step(s,emit){
+  if(SCOPE==="as"){asiaW(s.d);AQ=asiaDay(s.d,s.day)}else AQ=null;
   const d=s.d,sea=season(d,s.day),prev=params.prev/100,m=params.mob/100,M=measureMods(d);
   const inc=new Float64Array(NP),src=new Int32Array(NP).fill(-2);
   if(d.r0>0){
-    const beta=s.p.r0/d.inf*(1-prev)*sea*M.G;const pi=new Float64Array(NP);for(let i=0;i<NP;i++)pi[i]=s.I[i]/s.Ne[i];
+    const beta=s.p.r0/d.inf*(1-prev)*sea*M.G;const pi=new Float64Array(NP);for(let i=0;i<NP;i++)pi[i]=s.Ne[i]?s.I[i]/s.Ne[i]:0;
     for(let i=0;i<NP;i++){const w=W[i];let mix=0,best=-1,bv=0;
       for(let j=0;j<NP;j++){const v=w[j]*pi[j]*M.Lm[j];mix+=v;if(v>bv){bv=v;best=j}}
-      const force=beta*M.Lb[i]*((1-m*M.Lm[i])*pi[i]+m*M.Lm[i]*mix);RS(s,i,0);inc[i]=pois(s.S[i]*force);
+      const force=beta*(AQ?AQ[i]:1)*M.Lb[i]*((1-m*M.Lm[i])*pi[i]+m*M.Lm[i]*mix);RS(s,i,0);inc[i]=pois(s.S[i]*force);
       if(s.first[i]<0&&inc[i]>0)src[i]=s.I[i]>0?-1:best}
   }else{
     const dogImm=Math.min(.98,(s.p.vac/100)*d.vacc.eff+M.dog);const vf=d.dog?(1-dogImm)*2.5:1;
-    for(let i=0;i<NP;i++){RS(s,i,0);inc[i]=pois(s.S[i]*d.spill*sea*(1-prev)*riskW(d,i)*vf*M.Lb[i]);if(s.first[i]<0&&inc[i]>0)src[i]=-1}
+    for(let i=0;i<NP;i++){RS(s,i,0);inc[i]=pois(s.S[i]*d.spill*sea*(1-prev)*riskW(d,i)*(AQ?AQ[i]:1)*vf*M.Lb[i]);if(s.first[i]<0&&inc[i]>0)src[i]=-1}
   }
   let tot=0;
   for(let i=0;i<NP;i++){RS(s,i,1);const ni=Math.min(s.S[i],inc[i]);const ei=binom(s.E[i],1/d.inc);const ri=binom(s.I[i],1/d.inf);
@@ -2843,7 +2847,7 @@ function step(s,emit){
     while(s.mile<ML.length&&rep>=ML[s.mile]){emit({type:"mile",v:ML[s.mile]});s.mile++}
     const h=s.hist,n=h.length;if(n>=14){let a=0,b=0;for(let k=n-7;k<n;k++)a+=h[k];for(let k=n-14;k<n-7;k++)b+=h[k];a/=7;b/=7;s.maxAvg=Math.max(s.maxAvg,a);
       if(!s.peakSaid&&s.maxAvg>20&&a<s.maxAvg*.6&&a<b){s.peakSaid=true;emit({type:"peak"})}}
-    if([10,39,77].includes(s.provHit)&&s.lastHitSaid!==s.provHit){s.lastHitSaid=s.provHit;emit({type:"provs",v:s.provHit})}
+    if(hitMile(s)&&s.lastHitSaid!==s.provHit){s.lastHitSaid=s.provHit;emit({type:"provs",v:s.provHit})}
   }
 }
 
@@ -3073,9 +3077,9 @@ vec3 tGW=vec3(0.); float tFl=mix(.14,1.,smoothstep(.1,.9,vTs)); // painted relie
 }
 
 let mTerr=null,tCol=null,tBase=null,tProv=null,provVerts=null,TGRID=null,provBorders=null;
-const PBB=P.map(p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;p.p.forEach(r=>r.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}));return [a,b,c,d]});
+let PBB=P.map(p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;p.p.forEach(r=>r.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}));return [a,b,c,d]});
 function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
-function provAt(lon,lat){for(let i=0;i<NP;i++){const b=PBB[i];if(lon<b[0]||lon>b[1]||lat<b[2]||lat>b[3])continue;if(P[i].p.some(r=>inRing(lon,lat,r)))return i}return -1}
+function provAt(lon,lat){for(let i=0;i<77;i++){const b=PBB[i];if(lon<b[0]||lon>b[1]||lat<b[2]||lat>b[3])continue;if(P[i].p.some(r=>inRing(lon,lat,r)))return i}return -1}
 {const x0=toW(RB.lo0,0)[0],x1=toW(RB.lo1,0)[0],z0=toW(0,RB.la1)[1],z1=toW(0,RB.la0)[1];const W=x1-x0,D=z1-z0;
   const sx=HQ?360:200,sz=Math.round(sx*D/W);const g=new THREE.PlaneGeometry(W,D,sx,sz);g.rotateX(-Math.PI/2);g.translate((x0+x1)/2,0,(z0+z1)/2);
   const pos=g.attributes.position,n=pos.count;tCol=new Float32Array(n*3);tBase=new Float32Array(n*3);tProv=new Int16Array(n).fill(-1);const uv=g.attributes.uv;
@@ -3133,7 +3137,7 @@ const dotMat=new THREE.ShaderMaterial({uniforms:{uScale:{value:1}},transparent:t
 const dots=new THREE.Points(dGeo,dotMat);dots.renderOrder=3;scene.add(dots);
 // selection + lockdown outlines
 const selLine=new THREE.Group();scene.add(selLine);const lockG=new THREE.Group();scene.add(lockG);
-function ringFor(i,color,dy,op){const g=new THREE.Group();P[i].p.forEach(r=>{g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(drape(r,dy)),new THREE.LineBasicMaterial({color,transparent:true,opacity:op,depthWrite:false})))});return g}
+function ringFor(i,color,dy,op){if(SCOPE==="as")return asiaRing(i,color,dy);const g=new THREE.Group();P[i].p.forEach(r=>{g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(drape(r,dy)),new THREE.LineBasicMaterial({color,transparent:true,opacity:op,depthWrite:false})))});return g}
 // travellers: a low trail across the land, a moving dot, then a ripple where new infections start
 const arcs=[];const arcGroup=new THREE.Group();arcGroup.renderOrder=4;scene.add(arcGroup);
 const headTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.fillStyle="#fff";g.beginPath();g.arc(32,32,20,0,7);g.fill();g.lineWidth=6;g.strokeStyle="rgba(0,0,0,.55)";g.stroke();return new THREE.CanvasTexture(c)})();
@@ -3175,7 +3179,7 @@ function updateDots(){
     else if(cmp)lv[i]=provLevel(simA,i);else lv[i]=[simA?heatLvl(heatOf(simA,i),hm):0,provLevel(simA,i)[1]]}
   const lvB=cmp?P.map((_,i)=>provLevel(simB,i)):null;
   for(let k=0;k<ND;k++){const i=dotProv[k],u=dotU[k];let sz=0;const useB=cmp&&(k%2===1);const L=useB?lvB[i]:lv[i];
-    if(L[0]>.03&&u<L[0]*(cmp?.9:real?0:.55)){const a=L[1]||0;const pal=useB?DOT_B:DOT_A;_c.copy(real&&L[2]==="f"?DOT_F:pal[0]).lerp(real&&L[2]==="f"?DOT_F:pal[1],a);sz=1.5+a*1.3}
+    if(SCOPE!=="as"&&L[0]>.03&&u<L[0]*(cmp?.9:real?0:.55)){const a=L[1]||0;const pal=useB?DOT_B:DOT_A;_c.copy(real&&L[2]==="f"?DOT_F:pal[0]).lerp(real&&L[2]==="f"?DOT_F:pal[1],a);sz=1.5+a*1.3}
     else _c.setRGB(0,0,0);
     dCol[k*3]=_c.r;dCol[k*3+1]=_c.g;dCol[k*3+2]=_c.b;dSize[k]=sz}
   dGeo.attributes.color.needsUpdate=true;dGeo.attributes.size.needsUpdate=true;
@@ -3186,6 +3190,7 @@ function updateDots(){
     else if(real||A>.03&&!(A<.3&&simA.C[i]>simA.Ne[i]*.5)){st[i]=.45+.43*A;sc[i]=rampAt(A,new THREE.Color())}
     else if(simA&&simA.C[i]>0&&simA.day>0){const past=simA.C[i]>simA.Ne[i]*.5;st[i]=past?.55:.32;sc[i]=past?PAST:RAMP[0]} /* a first few cases are not "past the worst" */
     st[i]*=STK} /* fades out near the ground: towns and fields keep their own colours */
+  if(SCOPE==="as")asiaPaint(st,sc);
   for(let j=0;j<provVerts.length;j++){const v=provVerts[j];const p=tProv[v];const k=st[p];const o=v*3;if(k<=0){tCol[o]=tBase[o];tCol[o+1]=tBase[o+1];tCol[o+2]=tBase[o+2];continue}
     const c=sc[p];tCol[o]=tBase[o]+(c.r-tBase[o])*k;tCol[o+1]=tBase[o+1]+(c.g-tBase[o+1])*k;tCol[o+2]=tBase[o+2]+(c.b-tBase[o+2])*k}
   mTerr.geometry.attributes.color.needsUpdate=true;
@@ -3194,7 +3199,7 @@ function updateDots(){
   if(typeof mapDirty!=="undefined")mapDirty=true;
 }
 function pickProv(e){const r=canvas.getBoundingClientRect();const v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,camera);
-  const pt=new THREE.Vector3();let y=.05;for(let k=0;k<3;k++){if(!rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-y),pt))return null;y=Math.max(.01,mapH(pt.x,pt.z))}const [lon,lat]=toLL(pt.x,pt.z);const i=provAt(lon,lat);return i>=0?i:null}
+  const pt=new THREE.Vector3();let y=.05;for(let k=0;k<3;k++){if(!rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-y),pt))return null;y=Math.max(.01,mapH(pt.x,pt.z))}const [lon,lat]=toLL(pt.x,pt.z);const i=SCOPE==="as"?asiaAt(lon,lat):provAt(lon,lat);return i>=0?i:null}
 let introT0=null,introDone=false;
 function mapIntro(now){if(introDone)return false;if(introT0===null)introT0=now;const u=Math.min(1,(now-introT0)/2600);const e=1-Math.pow(1-u,3);
   const v=thView();camera.position.set(v.p[0]-6*(1-e),v.p[1]+22*(1-e),v.p[2]+18*(1-e));controls.target.set(...v.t);if(u>=1){introDone=true;return false}return true}
@@ -3202,7 +3207,7 @@ function skipIntro(){if(!introDone){introDone=true;const v=thView();camera.posit
 
 /* ================= world context (simulation stays inside Thailand) ================= */
 
-const CN_TH={MMR:"เมียนมา",LAO:"ลาว",KHM:"กัมพูชา",MYS:"มาเลเซีย",VNM:"เวียดนาม",SGP:"สิงคโปร์",IDN:"อินโดนีเซีย",PHL:"ฟิลิปปินส์",BRN:"บรูไน",TLS:"ติมอร์-เลสเต",CHN:"จีน",IND:"อินเดีย",BGD:"บังกลาเทศ",NPL:"เนปาล",BTN:"ภูฏาน",LKA:"ศรีลังกา",PAK:"ปากีสถาน",JPN:"ญี่ปุ่น",KOR:"เกาหลีใต้",PRK:"เกาหลีเหนือ",TWN:"ไต้หวัน",HKG:"ฮ่องกง",MNG:"มองโกเลีย",RUS:"รัสเซีย",KAZ:"คาซัคสถาน",AUS:"ออสเตรเลีย",NZL:"นิวซีแลนด์",PNG:"ปาปัวนิวกินี",USA:"สหรัฐอเมริกา",CAN:"แคนาดา",MEX:"เม็กซิโก",BRA:"บราซิล",ARG:"อาร์เจนตินา",COL:"โคลอมเบีย",PER:"เปรู",CHL:"ชิลี",GBR:"สหราชอาณาจักร",FRA:"ฝรั่งเศส",DEU:"เยอรมนี",ESP:"สเปน",ITA:"อิตาลี",NLD:"เนเธอร์แลนด์",SWE:"สวีเดน",NOR:"นอร์เวย์",FIN:"ฟินแลนด์",POL:"โปแลนด์",UKR:"ยูเครน",TUR:"ตุรกี",ISR:"อิสราเอล",SAU:"ซาอุดีอาระเบีย",ARE:"สหรัฐอาหรับเอมิเรตส์",QAT:"กาตาร์",IRN:"อิหร่าน",IRQ:"อิรัก",EGY:"อียิปต์",NGA:"ไนจีเรีย",ETH:"เอธิโอเปีย",KEN:"เคนยา",ZAF:"แอฟริกาใต้",COD:"คองโก (ดีอาร์ซี)",RWA:"รวันดา",DZA:"แอลจีเรีย",MAR:"โมร็อกโก",AFG:"อัฟกานิสถาน",SDN:"ซูดาน",LBY:"ลิเบีย",AGO:"แองโกลา",TZA:"แทนซาเนีย",VEN:"เวเนซุเอลา",BOL:"โบลิเวีย",GRL:"กรีนแลนด์",MDG:"มาดากัสการ์",MLI:"มาลี",NER:"ไนเจอร์",TCD:"ชาด"};
+const CN_TH={MMR:"เมียนมา",LAO:"ลาว",KHM:"กัมพูชา",MYS:"มาเลเซีย",VNM:"เวียดนาม",SGP:"สิงคโปร์",IDN:"อินโดนีเซีย",PHL:"ฟิลิปปินส์",BRN:"บรูไน",TLS:"ติมอร์-เลสเต",CHN:"จีน",IND:"อินเดีย",BGD:"บังกลาเทศ",NPL:"เนปาล",BTN:"ภูฏาน",LKA:"ศรีลังกา",PAK:"ปากีสถาน",JPN:"ญี่ปุ่น",KOR:"เกาหลีใต้",PRK:"เกาหลีเหนือ",TWN:"ไต้หวัน",HKG:"ฮ่องกง",MNG:"มองโกเลีย",RUS:"รัสเซีย",KAZ:"คาซัคสถาน",AUS:"ออสเตรเลีย",NZL:"นิวซีแลนด์",PNG:"ปาปัวนิวกินี",USA:"สหรัฐอเมริกา",CAN:"แคนาดา",MEX:"เม็กซิโก",BRA:"บราซิล",ARG:"อาร์เจนตินา",COL:"โคลอมเบีย",PER:"เปรู",CHL:"ชิลี",GBR:"สหราชอาณาจักร",FRA:"ฝรั่งเศส",DEU:"เยอรมนี",ESP:"สเปน",ITA:"อิตาลี",NLD:"เนเธอร์แลนด์",SWE:"สวีเดน",NOR:"นอร์เวย์",FIN:"ฟินแลนด์",POL:"โปแลนด์",UKR:"ยูเครน",TUR:"ตุรกี",ISR:"อิสราเอล",SAU:"ซาอุดีอาระเบีย",ARE:"สหรัฐอาหรับเอมิเรตส์",QAT:"กาตาร์",IRN:"อิหร่าน",IRQ:"อิรัก",EGY:"อียิปต์",NGA:"ไนจีเรีย",ETH:"เอธิโอเปีย",KEN:"เคนยา",ZAF:"แอฟริกาใต้",COD:"คองโก (ดีอาร์ซี)",RWA:"รวันดา",DZA:"แอลจีเรีย",MAR:"โมร็อกโก",AFG:"อัฟกานิสถาน",SDN:"ซูดาน",LBY:"ลิเบีย",AGO:"แองโกลา",TZA:"แทนซาเนีย",VEN:"เวเนซุเอลา",BOL:"โบลิเวีย",GRL:"กรีนแลนด์",MDG:"มาดากัสการ์",MLI:"มาลี",NER:"ไนเจอร์",TCD:"ชาด",OMN:"โอมาน",YEM:"เยเมน",KWT:"คูเวต",JOR:"จอร์แดน",SYR:"ซีเรีย",LBN:"เลบานอน",PSX:"ปาเลสไตน์",UZB:"อุซเบกิสถาน",TKM:"เติร์กเมนิสถาน",KGZ:"คีร์กีซสถาน",TJK:"ทาจิกิสถาน",ARM:"อาร์เมเนีย",AZE:"อาเซอร์ไบจาน",GEO:"จอร์เจีย",CYP:"ไซปรัส",MDV:"มัลดีฟส์",THA:"ไทย"};
 const BIG=["USA","CAN","MEX","BRA","ARG","COL","PER","RUS","CHN","IND","AUS","KAZ","MNG","SAU","IRN","EGY","DZA","NGA","ETH","COD","ZAF","GBR","FRA","DEU","ESP","TUR","JPN","IDN","ITA","UKR","POL","SWE","NOR","FIN","MDG","AGO","TZA","KEN","SDN","LBY","PAK","AFG","VEN","BOL","CHL","GRL","NZL","PNG","PHL","VNM","MMR","KOR","MYS","TWN","ISR","ARE","QAT","IRQ","MAR","MLI","NER","TCD","NLD","RWA"];
 const NEAR=["MMR","LAO","KHM","MYS","VNM"],MID=["SGP","IDN","PHL","BRN","CHN","IND","BGD","TWN","HKG","JPN","KOR","LKA","NPL","TLS","PNG","AUS"];
 // 2025 international arrivals by nationality (Ministry of Tourism and Sports, via Wikipedia); hub = main city flights leave from
@@ -3256,8 +3261,8 @@ function relabelWorld(){
   riverLabels.forEach(s=>{const n=plainLabel(s.userData.r[lang],"#17588c",30);s.material.map.dispose();s.material.map=n.material.map;s.userData.w=n.userData.w;s.material.needsUpdate=true});
   entryMarks.forEach(({l})=>{const e=ENTRY[l.userData.entry];const n=plainLabel(e[lang],"#7a3e00",28);l.material.map.dispose();l.material.map=n.material.map;l.userData.w=n.userData.w;l.material.needsUpdate=true})}
 let lblT=0;const _v=new THREE.Vector3();
-function updateWorldLabels(now){if(now-lblT<180)return;lblT=now;const d=camera.position.distanceTo(controls.target);const W=stage.clientWidth,Hh=stage.clientHeight;const sr0=stage.getBoundingClientRect(),placed=[$("hud"),$("hero")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-sr0.left,r.top-sr0.top,r.right-sr0.left,r.bottom-sr0.top]);
-  const cand=cLabels.map(s=>{const tier=s.userData.tier;const want=tier===0?(d<160&&d>.6):tier===1?(d>26&&d<260):(d>110&&BIG.includes(s.userData.a));const h=tier===0?.03:.026;s.scale.set(h*s.userData.w,h,1);return {s,tier,want,h}}).filter(c=>{if(!c.want)c.s.visible=false;return c.want}).sort((a,b)=>a.tier-b.tier);
+function updateWorldLabels(now){if(now-lblT<180)return;lblT=now;const d=camera.position.distanceTo(controls.target);const W=stage.clientWidth,Hh=stage.clientHeight;const sr0=stage.getBoundingClientRect(),placed=(SCOPE==="as"?["hud","hero","playbar","toolbar","legend","pop","views","zoomx","modes","rail","hstart"]:["hud","hero"]).map($).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-sr0.left,r.top-sr0.top,r.right-sr0.left,r.bottom-sr0.top]);
+  const cand=cLabels.map(s=>{const tier=s.userData.tier;const want=tier===0?(d<160&&d>.6):tier===1?(d>26&&d<260):(d>110&&BIG.includes(s.userData.a)||SCOPE==="as"&&d>12&&d<300&&AS.CI[s.userData.a]!=null);const h=tier===0?.03:.026;s.scale.set(h*s.userData.w,h,1);return {s,tier,want,h}}).filter(c=>{if(!c.want)c.s.visible=false;return c.want}).sort((a,b)=>a.tier-b.tier);
   const fh=Hh/(2*Math.tan(camera.fov*Math.PI/360));
   cand.forEach(c=>{_v.copy(c.s.position).project(camera);if(_v.z>1||Math.abs(_v.x)>1.1||Math.abs(_v.y)>1.1){c.s.visible=false;return}
     const x=(_v.x*.5+.5)*W,y=(-_v.y*.5+.5)*Hh;const hh=c.h*fh*.92,ww=hh*c.s.userData.w;const r=[x-ww/2,y-hh/2,x+ww/2,y+hh/2];
@@ -3267,7 +3272,7 @@ function updateWorldLabels(now){if(now-lblT<180)return;lblT=now;const d=camera.p
   entryMarks.forEach(({pin,l})=>{pin.visible=d<70;l.visible=d<14&&params.imp;const h=.022;l.scale.set(h*l.userData.w,h,1)})}
 // --- province names: the hardest-hit ones from far away, more of them closer in. River names stay where they are; these step aside
 const pLbl=[];let pLang="";
-function pName(i){const c=document.createElement("canvas"),g=c.getContext("2d"),F="600 34px 'IBM Plex Sans Thai',sans-serif",s=pname(P[i].n);g.font=F;c.width=Math.ceil(g.measureText(s).width)+18;c.height=54;g.font=F;g.textBaseline="middle";g.lineJoin="round";g.lineWidth=8;g.strokeStyle="rgba(12,14,18,.92)";g.strokeText(s,9,27);g.fillStyle="#fff";g.fillText(s,9,27);
+function pName(i){const c=document.createElement("canvas"),g=c.getContext("2d"),F="600 34px 'IBM Plex Sans Thai',sans-serif",s=pshort(P[i].n);g.font=F;c.width=Math.ceil(g.measureText(s).width)+18;c.height=54;g.font=F;g.textBaseline="middle";g.lineJoin="round";g.lineWidth=8;g.strokeStyle="rgba(12,14,18,.92)";g.strokeText(s,9,27);g.fillStyle="#fff";g.fillText(s,9,27);
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;const o=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,sizeAttenuation:false,fog:false,toneMapped:false}));const q=toW(...P[i].c);o.position.set(q[0],gy(q)+.15,q[1]);o.userData.w=c.width/c.height;o.renderOrder=8;o.visible=false;scene.add(o);return o}
 function provLabels(placed,d,W,Hh,fh){if(pLang!==lang+!!document.fonts?.check?.("600 34px 'IBM Plex Sans Thai'")){pLang=lang+!!document.fonts?.check?.("600 34px 'IBM Plex Sans Thai'");pLbl.forEach(o=>{if(o){scene.remove(o);o.material.map.dispose();o.material.dispose()}});pLbl.length=0}
   const on=d>1.1&&d<44&&simA,small=W<600,max=!on?0:d>19?(small?4:6):d>10?(small?7:14):77,show=new Set();
@@ -3281,7 +3286,7 @@ function provLabels(placed,d,W,Hh,fh){if(pLang!==lang+!!document.fonts?.check?.(
   pLbl.forEach(o=>{if(!o)return;const v=show.has(o);if(o.visible!==v){o.visible=v;mapDirty=true}})}
 // --- camera presets
 function thView(){const a=camera.aspect||1.5,d=a<.8?29:a<1.25?26.5:24,t=[.7,0,0],v=[.3,17.5,10.2],n=Math.hypot(...v);return {p:[t[0]+v[0]/n*d,v[1]/n*d,t[2]+v[2]/n*d],t}}
-const VIEWS={get th(){return thView()},asia:{p:[8,78,52],t:[8,0,-6]},world:{p:[-98,330,150],t:[-98,0,-6]}};
+const VIEWS={get th(){return thView()},get asia(){return asiaView()},world:{p:[-98,330,150],t:[-98,0,-6]}};
 let fly=null;
 function flyTo(k){skipIntro();const v=VIEWS[k];fly={t0:performance.now(),p0:camera.position.clone(),t0v:controls.target.clone(),p1:new THREE.Vector3(...v.p),t1:new THREE.Vector3(...v.t)};document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k))}
 function updateFly(now){if(!fly)return false;const u=Math.min(1,(now-fly.t0)/(fly.ms||1600));const e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
@@ -3291,7 +3296,7 @@ function updateFly(now){if(!fly)return false;const u=Math.min(1,(now-fly.t0)/(fl
   camera.position.setFromSphericalCoords(d0*Math.pow(d1/d0,e),a0.phi+(a1.phi-a0.phi)*e,a0.theta+tu*e).add(controls.target);camera.lookAt(controls.target);if(u>=1)fly=null;return true}
 // --- importation model
 function importStep(s,emit){
-  const d=s.d;if(!params.imp||!IMP_P[d.id])return;
+  const d=s.d;if(SCOPE==="as"||!params.imp||!IMP_P[d.id])return;
   const sea=season(d,s.day);let lam=0;const ws=ORIGINS.map(o=>{const w=o[1]/365*IMP_P[d.id]*originWeight(d,o[0])*params.impScale*(d.g==="vector"?sea:1);lam+=w;return w});
   let n=pois(lam);
   while(n-->0){let r=mrnd()*lam,oi=0;while(oi<ws.length-1&&r>ws[oi]){r-=ws[oi];oi++}const o=ORIGINS[oi];
@@ -3768,53 +3773,149 @@ function drawTown(now,dt){
   if(waterMat.normalMap){waterMat.normalMap.offset.x+=dt*.004;waterMat.normalMap.offset.y+=dt*.002}
 }
 
-/* ================= virus model ================= */
+/* ================= virus models =================
+   Every germ is built out of protein-sized balls, placed the way the real particle is put together (sizes and symmetry from published structures;
+   colours are free: particles this small have none). Three building blocks:
+   ballSurf  a surface seen from the centre: for each direction the outermost ball (capsids, flat coats, a cut-open envelope)
+   rod       the same around an axis: one spike, repeated with InstancedMesh
+   scatter   uneven but never overlapping places for the spikes
+   Models are made when the disease panel is looked at (virusFrame), not when a disease is chosen. */
 const vCanvas=document.createElement("canvas");
 const vR=new THREE.WebGLRenderer({canvas:vCanvas,antialias:true,alpha:true});vR.setPixelRatio(Math.min(devicePixelRatio,2));
-vR.outputEncoding=THREE.sRGBEncoding;vR.toneMapping=THREE.ACESFilmicToneMapping;vR.toneMappingExposure=1.05;
+vR.outputEncoding=THREE.sRGBEncoding;vR.toneMapping=THREE.ACESFilmicToneMapping;vR.toneMappingExposure=.92;vR.shadowMap.type=THREE.PCFSoftShadowMap;
 const vS=new THREE.Scene(),vC=new THREE.PerspectiveCamera(32,1,.1,50);vC.position.set(0,0,7.2);
 vS.environment=envTex;
-{const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(3,4,5);vS.add(k);const r1=new THREE.DirectionalLight(0x5ee7ff,2.2);r1.position.set(-5,2,-4);vS.add(r1);const r2=new THREE.DirectionalLight(0xff5a40,1.4);r2.position.set(4,-3,-4);vS.add(r2);vS.add(new THREE.AmbientLight(0x223344,.6))}
-const vMotes=(()=>{const n=60,pos=new Float32Array(n*3);for(let k=0;k<n;k++){pos[k*3]=(Math.random()-.5)*9;pos[k*3+1]=(Math.random()-.5)*6;pos[k*3+2]=-2-Math.random()*4}
-  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:0x7fd8ff,size:.05,transparent:true,opacity:.5}));vS.add(m);return m})();
-let vObj=null;
-function fib(n){const out=[];const g=Math.PI*(3-Math.sqrt(5));for(let i=0;i<n;i++){const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),th=g*i;out.push(new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r))}return out}
+const vKey=new THREE.DirectionalLight(0xfff1e0,2.7);
+{vKey.position.set(-3.2,4.2,4.6);vKey.shadow.mapSize.set(1024,1024);const c=vKey.shadow.camera;c.left=c.bottom=-2.1;c.right=c.top=2.1;c.near=3;c.far=11;vKey.shadow.bias=-.004;vKey.shadow.normalBias=.035;vKey.shadow.radius=3;vS.add(vKey);
+  const a=new THREE.DirectionalLight(0x9fc4ff,.55);a.position.set(5,-1,3);vS.add(a);const r=new THREE.DirectionalLight(0xbfd8ff,.35);r.position.set(3,2.5,-5);vS.add(r);const q=new THREE.DirectionalLight(0xffb48a,.7);q.position.set(-4,-3,-4);vS.add(q)}
+// out-of-focus specks in the fluid
+const vMotes=(()=>{const n=46,pos=new Float32Array(n*3);for(let k=0;k<n;k++){pos[k*3]=(Math.random()-.5)*11;pos[k*3+1]=(Math.random()-.5)*6;pos[k*3+2]=-2.4-Math.random()*4}
+  const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),q=x.createRadialGradient(32,32,2,32,32,31);q.addColorStop(0,"rgba(255,255,255,.75)");q.addColorStop(.7,"rgba(255,255,255,.4)");q.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=q;x.fillRect(0,0,64,64);
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xcdbfae,map:new THREE.CanvasTexture(c),size:.17,transparent:true,opacity:.2,depthWrite:false}));vS.add(m);return m})();
+let vObj=null,vKind=null,vMade="",vr=Math.random;
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z),PHI=(1+Math.sqrt(5))/2;
+function vSeed(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function n3(x,y,z){return Math.sin(x*1.7+Math.sin(y*2.3))*Math.sin(y*1.9+Math.sin(z*2.1))*Math.sin(z*1.5+Math.sin(x*2.7))}
-function membrane(R,amt,freq,detail=5){const g=new THREE.IcosahedronGeometry(R,detail);const p=g.attributes.position,v=new THREE.Vector3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const d=n3(v.x*freq,v.y*freq,v.z*freq)*.6+n3(v.x*freq*2.3,v.y*freq*2.3,v.z*freq*2.3)*.4;v.multiplyScalar(1+d*amt);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
-function lathe(prof,seg=10){return new THREE.LatheGeometry(prof.map(([r,y])=>new THREE.Vector2(r,y)),seg)}
-function spikeField(group,geo,mat,n,R,jitter=0){const pts=fib(n);const im=new THREE.InstancedMesh(geo,mat,n);const o=new THREE.Object3D();const up=new THREE.Vector3(0,1,0);
-  pts.forEach((v,k)=>{const d=v.clone();if(jitter){d.x+=(Math.random()-.5)*jitter;d.y+=(Math.random()-.5)*jitter;d.z+=(Math.random()-.5)*jitter;d.normalize()}o.position.copy(d.clone().multiplyScalar(R));o.quaternion.setFromUnitVectors(up,d);o.rotateY(Math.random()*6);const s=.85+Math.random()*.3;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(k,o.matrix)});group.add(im);return im}
-function PM(c,o={}){return new THREE.MeshPhysicalMaterial({color:lin(c),roughness:.42,metalness:.0,clearcoat:.6,clearcoatRoughness:.35,envMapIntensity:1,...o})}
-function buildVirus(kind){
-  if(vObj){vS.remove(vObj);vObj.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose()})}
-  const g=new THREE.Group();
-  if(kind==="flavi"||kind==="flavi2"||kind==="flavi3"){const col={flavi:0xd8473a,flavi2:0xc95aa0,flavi3:0x6aa84a}[kind];
-    g.add(new THREE.Mesh(membrane(1.35,.035,3.2),PM(col)));
-    const tile=new THREE.BoxGeometry(.24,.06,.09);tile.translate(0,.025,0);const tc=new THREE.Color(col).lerp(new THREE.Color(0xffe8cc),.45).getHex();spikeField(g,tile,PM(tc,{roughness:.45}),150,1.34,.02)}
-  else if(kind==="toga"){g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,2),PM(0x3d8fd0,{flatShading:true})));spikeField(g,lathe([[0,0],[.06,0],[.05,.18],[.13,.26],[.11,.34],[0,.36]]),PM(0xffd27a),120,1.18)}
-  else if(kind==="flu"){g.add(new THREE.Mesh(membrane(1.2,.05,2.6),PM(0xd6dde2)));
-    spikeField(g,lathe([[0,0],[.04,0],[.035,.3],[.07,.34],[.05,.42],[0,.43]],7),PM(0x2f7fd9),150,1.18,.03);
-    spikeField(g,lathe([[0,0],[.03,0],[.03,.28],[.1,.3],[.1,.36],[0,.38]],8),PM(0xe8a83a),40,1.18,.05)}
-  else if(kind==="corona"){g.add(new THREE.Mesh(membrane(1.15,.05,3),PM(0xaeb8c0)));
-    spikeField(g,lathe([[0,0],[.05,0],[.045,.25],[.15,.38],[.17,.48],[.1,.56],[0,.58]],12),PM(0xd8342c,{roughness:.35}),58,1.1,.06);
-    spikeField(g,new THREE.SphereGeometry(.05,8,6),PM(0xf2c14e),120,1.16,.05)}
-  else if(kind==="measles"){g.add(new THREE.Mesh(membrane(1.35,.12,1.6),PM(0xd59c45)));spikeField(g,lathe([[0,0],[.025,0],[.025,.2],[.05,.22],[0,.25]],6),PM(0xf0e6cc),320,1.32,.04)}
-  else if(kind==="herpes"){g.add(new THREE.Mesh(membrane(1.5,.04,2.2),PM(0x7ad1c0,{transparent:true,opacity:.32,transmission:0,depthWrite:false})));
-    g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),PM(0x2a8a78,{flatShading:true,roughness:.3})));spikeField(g,lathe([[0,0],[.04,0],[.04,.16],[.07,.2],[0,.23]],6),PM(0x9fe6d6),110,1.48,.04)}
-  else if(kind==="rabies"){const b=new THREE.Group();const prof=[];for(let k=0;k<=12;k++){const a=k/12*Math.PI/2;prof.push([Math.sin(a)*.62,1+Math.cos(a)*.62])}prof.reverse();
-    const geo=lathe([[0,-1.05],[.6,-1.0],[.62,-.9],...prof.map(p=>p)],32);b.add(new THREE.Mesh(geo,PM(0x6670c8)));
-    const sp=lathe([[0,0],[.03,0],[.03,.16],[.06,.19],[0,.22]],6);const im=new THREE.InstancedMesh(sp,PM(0xf2d27a),200);const o=new THREE.Object3D();const up=new THREE.Vector3(0,1,0);
-    for(let k=0;k<200;k++){const a=k*2.39996,y=-.95+(k/199)*2.5;const r=y>1?Math.sqrt(Math.max(0,.62*.62-(y-1)**2)):.62;const n=y>1?new THREE.Vector3(Math.cos(a)*r,y-1,Math.sin(a)*r).normalize():new THREE.Vector3(Math.cos(a),0,Math.sin(a));
-      o.position.set(Math.cos(a)*r,Math.min(y,1.6),Math.sin(a)*r);o.quaternion.setFromUnitVectors(up,n);o.updateMatrix();im.setMatrixAt(k,o.matrix)}b.add(im);b.rotation.z=.55;g.add(b)}
-  else if(kind==="pox"){const b=new THREE.Mesh(membrane(1,.05,2.5,4),PM(0xc77a4a));b.scale.set(1.3,.9,1);g.add(b);
-    const tub=new THREE.TorusGeometry(.14,.035,6,14,Math.PI);fib(70).forEach(v=>{const m=new THREE.Mesh(tub,PM(0xf0c08a));m.position.set(v.x*1.28,v.y*.88,v.z*.98);m.lookAt(0,0,0);m.rotateZ(Math.random()*3);g.add(m)})}
-  else if(kind==="picorna"||kind==="picorna2"){const c=kind==="picorna"?0xe06090:0xe0b040;g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.3,1),PM(c,{flatShading:true,roughness:.35})));
-    const ico=new THREE.IcosahedronGeometry(1.33,1),p=ico.attributes.position,seen={};const knob=lathe([[0,0],[.12,0],[.1,.1],[0,.14]],5);const mm=PM(new THREE.Color(c).lerp(new THREE.Color(0xffffff),.6).getHex(),{roughness:.3});
-    spikeField(g,new THREE.ConeGeometry(.07,.12,5),PM(new THREE.Color(c).multiplyScalar(.7).getHex(),{roughness:.4}),160,1.22,.03);
-    for(let i=0;i<p.count;i++){const v=new THREE.Vector3(p.getX(i),p.getY(i),p.getZ(i));const key=v.toArray().map(n=>n.toFixed(2)).join();if(seen[key])continue;seen[key]=1;const m=new THREE.Mesh(knob,mm);m.position.copy(v);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());g.add(m)}}
-  else if(kind==="rota"){g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,2),PM(0x8a62c9,{flatShading:true})));const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.24,1),PM(0xcbb4f2,{wireframe:true}));g.add(shell);spikeField(g,lathe([[0,0],[.05,0],[.05,.3],[.11,.34],[0,.4]],8),PM(0xf0e0ff),60,1.2)}
-  vObj=g;vS.add(g)}
+/* ---- the icosahedron all round capsids are laid out on ---- */
+const ICO=(()=>{const v=[];for(const a of [-1,1])for(const b of [-PHI,PHI])v.push(V3(0,a,b),V3(a,b,0),V3(b,0,a));v.forEach(p=>p.normalize());const e=[],f=[],near=(a,b)=>v[a].dot(v[b])>.4&&a!==b;
+  for(let i=0;i<12;i++)for(let j=0;j<12;j++)if(near(i,j)){e.push([i,j]);if(i<j)for(let k=j+1;k<12;k++)if(near(i,k)&&near(j,k))f.push(V3().subVectors(v[j],v[i]).cross(V3().subVectors(v[k],v[i])).dot(v[i])>0?[i,j,k]:[i,k,j])}
+  // the 60 turns that leave it unchanged: any corner with any neighbour onto any other pair
+  const B=(i,j)=>{const z=v[i].clone(),x=v[j].clone().addScaledVector(z,-v[j].dot(z)).normalize();return new THREE.Matrix4().makeBasis(x,V3().crossVectors(z,x),z)},inv=B(...e[0]).invert();
+  return {v,e,f,rot:e.map(q=>B(...q).multiply(inv)),f3:f.map(q=>V3().add(v[q[0]]).add(v[q[1]]).add(v[q[2]]).normalize())}})();
+// corners and triangle centres of the hexagonal net with triangulation number h*h+h*k+k*k
+function net(h,k){const T=h*h+h*k+k*k,P=[],C=[],put=(L,p)=>{p.normalize();if(!L.some(q=>q.dot(p)>.99995))L.push(p)},xy=(i,j)=>[i+j/2,j*Math.sqrt(3)/2],[ax,ay]=xy(h,k),[bx,by]=xy(-k,h+k),dt=ax*by-ay*bx,N=h+k+1;
+  ICO.f.forEach(([a,b,c])=>{const at=(x,y,L)=>{const u=(x*by-y*bx)/dt,w=(ax*y-ay*x)/dt;if(u<-1e-6||w<-1e-6||u+w>1+1e-6)return;put(L,V3().addScaledVector(ICO.v[a],1-u-w).addScaledVector(ICO.v[b],u).addScaledVector(ICO.v[c],w))};
+    for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const [x,y]=xy(i,j);at(x,y,P);at(x+.5,y+Math.sqrt(3)/6,C);at(x,y+Math.sqrt(3)/3,C)}});return {T,P,C}}
+const ang=(u,L)=>{let m=-1;for(const p of L){const d=p.x*u.x+p.y*u.y+p.z*u.z;if(d>m)m=d}return Math.acos(Math.min(1,m))},bell=(x,m,s)=>Math.exp(-((x-m)*(x-m))/(s*s));
+/* ---- directions evenly over the sphere, shared corners so light runs smoothly over the edges ---- */
+const vBall={};
+function globe(n){if(vBall[n])return vBall[n];const P=[],I=[],seen=new Map(),q=V3();
+  ICO.f.forEach(([a,b,c])=>{const A=ICO.v[a],B=ICO.v[b],C=ICO.v[c],id=[];for(let i=0;i<=n;i++){id[i]=[];for(let j=0;j<=n-i;j++){q.set(0,0,0).addScaledVector(A,n-i-j).addScaledVector(B,i).addScaledVector(C,j).normalize();let k=-1,key;
+        if(!i||!j||i+j===n){key=Math.round(q.x*2e4)+","+Math.round(q.y*2e4)+","+Math.round(q.z*2e4);if(seen.has(key))k=seen.get(key)}if(k<0){k=P.length/3;P.push(q.x,q.y,q.z);if(key)seen.set(key,k)}id[i][j]=k}}
+    for(let i=0;i<n;i++)for(let j=0;j<n-i;j++){I.push(id[i][j],id[i+1][j],id[i][j+1]);if(i+j<n-1)I.push(id[i+1][j],id[i+1][j+1],id[i][j+1])}});
+  return vBall[n]={P:new Float32Array(P),I:new Uint32Array(I)}}
+/* balls: [x,y,z,radius,colour index]; base(u) = radius of the bare surface or [radius, colour index, height above its own ground]; pal = colours; deep = height over which the light fades in the gaps */
+function ballSurf(n,balls,base,pal,deep=.16,dark=.3){const {P,I}=globe(n),m=P.length/3,pos=new Float32Array(m*3),col=new Float32Array(m*3),cs=.1,grid=new Map(),K=(x,y,z)=>(x+64)*16384+(y+64)*128+z+64,C=pal.map(lin),u=V3();
+  balls.forEach((b,k)=>{const L=Math.hypot(b[0],b[1],b[2]),a=Math.min(.9,b[3]/L*1.05),lo=i=>Math.floor((b[i]/L-a)/cs),hi=i=>Math.floor((b[i]/L+a)/cs);b.q=L*L;for(let x=lo(0);x<=hi(0);x++)for(let y=lo(1);y<=hi(1);y++)for(let z=lo(2);z<=hi(2);z++){const q=K(x,y,z);let g=grid.get(q);g?g.push(b):grid.set(q,[b])}});
+  for(let i=0;i<m;i++){u.set(P[i*3],P[i*3+1],P[i*3+2]);const s=base(u);let R=s,c=0,h=0;if(typeof s!=="number")[R,c,h]=s;const R0=R;let top=R;const g=grid.get(K(Math.floor(u.x/cs),Math.floor(u.y/cs),Math.floor(u.z/cs)));
+    if(g)for(const b of g){const d=u.x*b[0]+u.y*b[1]+u.z*b[2],q=b.q-d*d,r2=b[3]*b[3];if(d>0&&q<r2){const t=d+Math.sqrt(r2-q);if(t>top){top=t;c=b[4]||0}}}
+    R=top;const l=dark+(1-dark)*Math.min(1,(R-R0+h)/deep),k=C[c];pos[i*3]=u.x*R;pos[i*3+1]=u.y*R;pos[i*3+2]=u.z*R;col[i*3]=k.r*l;col[i*3+1]=k.g*l;col[i*3+2]=k.b*l}
+  const G=new THREE.BufferGeometry();G.setAttribute("position",new THREE.BufferAttribute(pos,3));G.setAttribute("color",new THREE.BufferAttribute(col,3));G.setIndex(new THREE.BufferAttribute(I,1));G.computeVertexNormals();return G}
+/* one spike standing on y = 0: balls [x,y,z,r,colour index] around the axis, nt sides, ny rings */
+function rod(balls,pal,nt=9,ny=10,dark=.35){const top=Math.max(...balls.map(b=>b[1]+b[3]))*.995,C=pal.map(lin),pos=[],col=[],I=[];
+  for(let j=0;j<=ny;j++){const y=j===ny?top:top*(1-Math.pow(1-j/ny,1.25));for(let i=0;i<nt;i++){const a=i/nt*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);let R=j===ny?0:.006,c=balls[balls.length-1][4]||0;if(j<ny)for(const b of balls){const h=b[3]*b[3]-(y-b[1])*(y-b[1]);if(h<=0)continue;const d=ca*b[0]+sa*b[2],q=b[0]*b[0]+b[2]*b[2]-d*d;if(q<h){const t=d+Math.sqrt(h-q);if(t>R){R=t;c=b[4]||0}}}
+      const l=dark+(1-dark)*Math.min(1,y/top*1.25);pos.push(ca*R,y,sa*R);col.push(C[c].r*l,C[c].g*l,C[c].b*l)}}
+  for(let j=0;j<ny;j++)for(let i=0;i<nt;i++){const a=j*nt+i,b=j*nt+(i+1)%nt;I.push(a,a+nt,b,b,a+nt,b+nt)}
+  const G=new THREE.BufferGeometry();G.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));G.setAttribute("color",new THREE.Float32BufferAttribute(col,3));G.setIndex(I);G.computeVertexNormals();return G}
+// places on the surface r(u), at least gap apart; {p, n = outward}
+function scatter(r,gap,max=2000,ok=null){const out=[],g=new Map(),K=(x,y,z)=>(x+99)*40000+(y+99)*200+z+99,at=u=>u.clone().multiplyScalar(r(u)),e=.02;let miss=0;
+  while(out.length<max&&miss<900){const z=vr()*2-1,a=vr()*6.2832,s=Math.sqrt(1-z*z),u=V3(s*Math.cos(a),z,s*Math.sin(a)),p=at(u),c=[p.x,p.y,p.z].map(v=>Math.floor(v/gap));let hit=ok&&!ok(u,p);
+    for(let x=-1;x<2&&!hit;x++)for(let y=-1;y<2&&!hit;y++)for(let w=-1;w<2&&!hit;w++){const L=g.get(K(c[0]+x,c[1]+y,c[2]+w));if(L)for(const q of L)if(q.distanceToSquared(p)<gap*gap){hit=true;break}}
+    if(hit){miss++;continue}miss=0;const t=V3(Math.abs(u.y)>.9?1:0,Math.abs(u.y)>.9?0:1,0).cross(u).normalize(),b=V3().crossVectors(u,t),n=at(t.multiplyScalar(e).add(u).normalize()).sub(p).cross(at(b.multiplyScalar(e).add(u).normalize()).sub(p)).normalize();if(n.dot(u)<0)n.negate();
+    out.push({p,n,u});const k=K(...c);g.has(k)?g.get(k).push(p):g.set(k,[p])}return out}
+function plant(g,geo,mat,places,{lean=.1,size=.12,sink=.02}={}){const im=new THREE.InstancedMesh(geo,mat,places.length),o=new THREE.Object3D(),up=V3(0,1,0),c=new THREE.Color();
+  places.forEach(({p,n},k)=>{const d=n.clone();d.x+=(vr()-.5)*lean*2;d.y+=(vr()-.5)*lean*2;d.z+=(vr()-.5)*lean*2;d.normalize();o.position.copy(p).addScaledVector(n,-sink);o.quaternion.setFromUnitVectors(up,d);o.rotateY(vr()*6.283);o.scale.setScalar(1-size/2+vr()*size);o.updateMatrix();im.setMatrixAt(k,o.matrix);im.setColorAt(k,c.setScalar(.82+vr()*.3))});
+  im.castShadow=im.receiveShadow=true;g.add(im);return im}
+/* wet protein: fine grain in the light and the colour, light that shines through at the rim */
+function VM(o={},grain=.22,freq=26){const m=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.6,metalness:0,clearcoat:.1,clearcoatRoughness:.5,envMapIntensity:.5,shadowSide:THREE.FrontSide,...o});
+  m.onBeforeCompile=s=>{s.uniforms.uG={value:new THREE.Vector2(grain,freq)};
+    s.vertexShader="varying vec3 vOP;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vOP=position;\n#ifdef USE_INSTANCING\n vOP=(instanceMatrix*vec4(position,1.)).xyz;\n#endif");
+    s.fragmentShader=`varying vec3 vOP;uniform vec2 uG;uniform mat3 normalMatrix;
+float vh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(vh(i),vh(i+vec3(1,0,0)),f.x),mix(vh(i+vec3(0,1,0)),vh(i+vec3(1,1,0)),f.x),f.y),mix(mix(vh(i+vec3(0,0,1)),vh(i+vec3(1,0,1)),f.x),mix(vh(i+vec3(0,1,1)),vh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+`+s.fragmentShader.replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+ {vec3 q=vOP*uG.y;float a=vn(q);vec3 gr=normalMatrix*vec3(vn(q+vec3(.4,0,0))-a,vn(q+vec3(0,.4,0))-a,vn(q+vec3(0,0,.4))-a);normal=normalize(normal-uG.x*4.*smoothstep(.1,.75,abs(dot(normal,normalize(vViewPosition))))*(gr-dot(gr,normal)*normal));diffuseColor.rgb*=.84+.32*a;}`)
+    .replace("gl_FragColor = vec4( outgoingLight, diffuseColor.a );","{float f=1.-saturate(dot(normal,normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(.5*f*f*f+.05);}\n gl_FragColor = vec4( outgoingLight, diffuseColor.a );")};
+  m.customProgramCacheKey=()=>"germ";return m}
+function solid(g,geo,mat){const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;g.add(m);return m}
+/* a capsid of 60 equal parts: random balls in one part, repeated by the 60 turns; tall(u) = height of the surface there, tint(u) = colour index */
+function capsid(n,gap,r,tall,tint,pal,deep,dark,rough=.35){const B=[],g=new Map(),cs=gap*1.2,K=(x,y,z)=>(x+99)*40000+(y+99)*200+z+99,cell=p=>[p.x,p.y,p.z].map(v=>Math.floor(v/cs));let miss=0;
+  while(miss<260){const z=vr()*2-1,a=vr()*6.2832,s=Math.sqrt(1-z*z),u=V3(s*Math.cos(a),s*Math.sin(a),z),c=cell(u);let hit=false;for(let x=-1;x<2&&!hit;x++)for(let y=-1;y<2&&!hit;y++)for(let w=-1;w<2&&!hit;w++){const L=g.get(K(c[0]+x,c[1]+y,c[2]+w));if(L)for(const q of L)if(q.distanceToSquared(u)<gap*gap){hit=true;break}}
+    if(hit){miss++;continue}miss=0;const H=tall(u),h=H+(vr()-.5)*r*rough*2-r,t=tint(u,H),q=r*(.85+vr()*.3);for(const M of ICO.rot){const p=u.clone().applyMatrix4(M),k=K(...cell(p));g.has(k)?g.get(k).push(p):g.set(k,[p]);B.push([p.x*h,p.y*h,p.z*h,q,t])}}
+  return ballSurf(n,B,u=>tall(u)-r*1.7,pal,deep,dark)}
+// colour by height above the centre, the way particle maps are usually shown: tint(u,h) for tall(u) between lo and hi
+const ramp=(L,n=12)=>Array.from({length:n},(_,i)=>{const x=i/(n-1)*(L.length-1),k=Math.min(L.length-2,Math.floor(x));return new THREE.Color(L[k]).lerp(new THREE.Color(L[k+1]),x-k).getHex()}),byH=(lo,hi,n=12)=>(u,h)=>Math.max(0,Math.min(n-1,Math.round((h-lo)/(hi-lo)*(n-1)+(vr()-.5)*1.6)));
+
+const GERM={
+  /* flaviviruses, 50 nm: 180 E proteins lie flat in 90 pairs, 30 rafts of three pairs side by side: a herringbone, no spikes */
+  flavi(g,n,pal=[0x5a1712,0xa83426,0xc25a36,0xcc8258],glycan=false){const B=[],R=1.61,A=V3(),X=V3(),Y=V3(),p=V3(),bump=Array.from({length:40},()=>[(vr()-.5)*.028,(vr()-.5)*.028,(vr()-.5)*.03]);
+    ICO.e.forEach(([i,j])=>{if(i>j)return;A.addVectors(ICO.v[i],ICO.v[j]).normalize();X.subVectors(ICO.v[j],ICO.v[i]).normalize();Y.crossVectors(A,X);const c=Math.cos(.76),s=Math.sin(.76),S=X.clone().multiplyScalar(c).addScaledVector(Y,s),L=Y.clone().multiplyScalar(c).addScaledVector(X,-s);
+      for(let k=-1;k<=1;k++)for(const e of [-1,1])for(let q=0;q<9;q++)for(let w=0;w<2;w++){const b=bump[q*2+w],l=(-.07+q*.077+b[0])*e,t=k*.39+e*((w?.052:-.052)+(q<3?.05:q<6?.02:-.03)+b[1]),h=R+b[2]+(q>6?.035:q>2&&q<5?.02:0);p.copy(A).multiplyScalar(R).addScaledVector(S,t).addScaledVector(L,l*1.02).normalize().multiplyScalar(h);B.push([p.x,p.y,p.z,.078+(q>6?.008:0),q<3?2:q<6?1:3]);
+        if(glycan&&q===4&&!w){const u=p.clone().normalize();for(let z=1;z<3;z++)B.push([u.x*(h+z*.045),u.y*(h+z*.045),u.z*(h+z*.045),.036,3])}}});
+    solid(g,ballSurf(n,B,()=>1.52,pal,.15,.34),VM({},.2,24))},
+  flavi2(g,n){GERM.flavi(g,n,[0x4a1a44,0x8c3a78,0xac5a8e,0xc489a2],true)},
+  flavi3(g,n){GERM.flavi(g,n,[0x26361a,0x4c7039,0x748c48,0xa3a56a])},
+  /* chikungunya, 70 nm: 80 three-bladed spikes on a T = 4 net, a skirt between them with holes on the 5-fold axes */
+  toga(g,n){const {P,C}=net(2,0),B=[],p=V3(),five=ICO.v;C.forEach(c=>{const near=P.slice().sort((a,b)=>b.dot(c)-a.dot(c)).slice(0,3);near.forEach(q=>{const t=q.clone().addScaledVector(c,-q.dot(c)).normalize(),b=V3().crossVectors(c,t),put=(o,s,h,r,k)=>{p.copy(c).multiplyScalar(h).addScaledVector(t,o).addScaledVector(b,s);B.push([p.x,p.y,p.z,r,k])};
+        put(.05,.0,1.5,.075,1);put(.06,.03,1.6,.07,1);put(.13,.05,1.63,.066,2);put(.19,.085,1.6,.06,2);put(.235,.12,1.55,.05,3);put(.11,-.02,1.52,.06,1);put(.06,0,1.68,.05,3);
+        put(.16,0,1.37,.08,0);put(.25,.06,1.36,.075,0);put(.25,-.07,1.36,.075,0);put(.33,0,1.345,.066,0);put(.12,.15,1.36,.07,0)})});
+    solid(g,ballSurf(n,B,u=>[1.3,4,0],[0x3f7fae,0xc99a4a,0xe5c077,0xf5e3b5,0x173a55],.3,.32),VM({},.2,24))},
+  /* influenza, about 100 nm and never quite round: some 300 HA spikes, NA mushrooms in patches */
+  flu(g,n){const r=u=>1.26*(1+.045*n3(u.x*1.6+3,u.y*1.6,u.z*1.6))*(1+.05*u.y*u.y),pts=scatter(r,.175),na=q=>n3(q.u.x*2.1+1,q.u.y*2.1+5,q.u.z*2.1)>.27;
+    solid(g,ballSurf(n>>1,[],u=>r(u)*(1+.006*n3(u.x*22,u.y*22,u.z*22)),[0x9a9486]),VM({},.17,30));
+    const tri=(d,y,s,c,o=0)=>[0,1,2].map(k=>[Math.cos(k*2.094+o)*d,y,Math.sin(k*2.094+o)*d,s,c]);
+    plant(g,rod([[0,.03,0,.04,0],[0,.09,0,.042,0],...tri(.02,.15,.036,0),...tri(.025,.2,.038,1,.3),...tri(.036,.26,.044,1,.5),...tri(.04,.31,.045,2,.7),...tri(.032,.355,.036,2,.9)],[0x44668c,0x5f90bd,0x9fc4e0],13,14),VM(),pts.filter(q=>!na(q)),{lean:.07});
+    plant(g,rod([[0,.03,0,.022,0],[0,.09,0,.02,0],[0,.15,0,.02,0],[0,.21,0,.024,0],[0,.26,0,.05,1],...[0,1,2,3].map(k=>[Math.cos(k*1.571)*.055,.3,Math.sin(k*1.571)*.055,.056,k%2+1])],[0x9a6a2e,0xcf923f,0xe6bd76],16,14),VM(),pts.filter(na),{lean:.1})},
+  /* SARS-CoV-2, about 90 nm: few, tall, club-shaped spikes that lean on their stalks; M proteins stud the membrane */
+  corona(g,n){const r=u=>1.13*(1+.05*n3(u.x*1.3,u.y*1.3+2,u.z*1.3)),m=scatter(r,.082,2600).map(({p,u})=>[p.x-u.x*.03,p.y-u.y*.03,p.z-u.z*.03,.046,vr()<.12?1:0]);solid(g,ballSurf(n,m,r,[0xa3897c,0xd09a5a],.03,.42),VM({},.22,26));
+    const S=[],o=[[0,.02,.04,0],[0,.08,.038,0],[.004,.14,.037,0],[.01,.2,.042,0]].map(([x,y,q,c])=>[x,y,0,q,c]);
+    for(let k=0;k<3;k++){const a=k*2.094,q=(d,y,s,c,w=0)=>S.push([Math.cos(a+w)*d,y,Math.sin(a+w)*d,s,c]);q(.025,.25,.045,1);q(.04,.31,.055,1,.2);q(.055,.37,.06,1,.3);q(.085,.43,.06,2,.5);q(.105,.475,.055,2,.75);q(.05,.45,.06,1,.1);q(.05,.52,.055,3,.2);if(k<1)q(.055,.575,.05,3,.2)}
+    plant(g,rod([...o,...S],[0x7e2b22,0xb03a2c,0xd35f45,0xeda184],21,24,.4),VM({roughness:.48}),scatter(r,.4,48),{lean:.3,size:.1})},
+  /* measles, 100-300 nm: a floppy bag of no fixed shape under a close fur of H and F proteins */
+  measles(g,n){const r=u=>1.4*(1+.13*n3(u.x*1.15+1,u.y*1.15,u.z*1.15+4)+.035*n3(u.x*3.1,u.y*3.1+1,u.z*3.1)),pts=scatter(r,.116,1700);solid(g,ballSurf(n>>1,[],u=>r(u)*(1+.007*n3(u.x*20,u.y*20,u.z*20)),[0xa98050]),VM({},.17,28));
+    const h=pts.map(()=>vr()<.45);
+    plant(g,rod([[0,.03,0,.026,0],[0,.08,0,.026,0],[.018,.125,0,.036,1],[-.018,.13,.01,.036,1],[0,.16,-.012,.034,2]],[0x9c6a3a,0xcf9c5a,0xe8cc98],9,8),VM(),pts.filter((q,k)=>!h[k]),{lean:.16,size:.2});
+    plant(g,rod([[0,.03,0,.02,0],[0,.08,0,.02,0],[0,.12,0,.024,0],...[0,1,2,3].map(k=>[Math.cos(k*1.571)*.036,.165+(k%2)*.014,Math.sin(k*1.571)*.036,.038,1+k%2])],[0x8f5636,0xc07c54,0xdfae88],13,10),VM(),pts.filter((q,k)=>h[k]),{lean:.16,size:.2})},
+  /* chickenpox virus, about 180 nm, cut open: envelope with glycoproteins, the grainy tegument, the capsid of 162 capsomers (T = 16) */
+  herpes(g,n){const r=u=>1.5*(1+.05*n3(u.x*1.4+2,u.y*1.4,u.z*1.4)),cut=V3(.35,.3,.89).normalize(),{P}=net(4,0),B=[],edge=u=>u.dot(cut)+.05*n3(u.x*4,u.y*4,u.z*4)+.02*n3(u.x*13,u.y*13,u.z*13),p=V3();
+    P.forEach(c=>{const nb=P.filter(q=>q!==c&&q.dot(c)>.915);(nb.length?nb:[]).sort((a,b)=>b.dot(c)-a.dot(c)).slice(0,ICO.v.some(q=>q.dot(c)>.999)?5:6).forEach(q=>{p.copy(c).multiplyScalar(.66).addScaledVector(q,.34).normalize().multiplyScalar(.96);B.push([p.x,p.y,p.z,.062,1]);p.multiplyScalar(.95);B.push([p.x,p.y,p.z,.07,0])})});
+    scatter(()=>1.2,.075,1800,u=>{const e=edge(u);return e>.42&&e<.57}).forEach(({u})=>{const h=1.24+vr()*.07;B.push([u.x*h,u.y*h,u.z*h,.05+vr()*.02,2])});
+    solid(g,ballSurf(Math.round(n*1.15),B,u=>{const e=edge(u);const w=Math.min(1,Math.max(0,(e-.54)/.13)),z=w*w*(3-2*w);return e<.38?[r(u)*(1+.006*n3(u.x*22,u.y*22,u.z*22)),3,.12]:e<.415?[r(u)-.05,4,.12]:e<.67?[1.22-.33*z,2,.05-.05*z]:[.87,0,0]},[0x7d4a2a,0xe0a55c,0x9b5f6b,0x6a9a90,0xb9cdbb],.13,.3),VM({},.24,26));
+    const k=scatter(r,.2,900,u=>edge(u)<.33),a=k.map(()=>vr());
+    plant(g,rod([[0,.03,0,.024,0],[0,.09,0,.022,0],[0,.14,0,.028,1],[.02,.19,0,.036,1],[-.018,.2,.012,.034,1]],[0x4f8f86,0x9ccaba],10,10),VM(),k.filter((q,i)=>a[i]<.6),{lean:.2,size:.25});
+    plant(g,rod([[0,.03,0,.03,0],[0,.08,0,.036,1],[.015,.12,0,.034,1]],[0x6d9d74,0xcfe0a8],8,6),VM(),k.filter((q,i)=>a[i]>=.6),{lean:.2,size:.25})},
+  /* rabies, 75 x 180 nm: a bullet with one flat end, some 400 short G spikes, the coil inside faintly showing through */
+  rabies(g,n){const b=new THREE.Group(),a=.56,top=1.02,bot=1.42,r=u=>{const s=Math.hypot(u.x,u.z)||1e-6,side=a/s;if(u.y>0){const d=u.y*top,t=d+Math.sqrt(Math.max(0,a*a-top*top+d*d));return side*u.y<top?side:t}const f=bot/(-u.y+1e-6);return Math.pow(Math.pow(side,-9)+Math.pow(f,-9),-1/9)};
+    solid(b,ballSurf(n,[],u=>{const q=r(u),y=u.y*q;return [q*(1+.004*n3(u.x*24,u.y*30,u.z*24)),0,.1+.02*Math.sin(y*46+Math.atan2(u.z,u.x))]},[0x6a6f9e],.13,.25),VM({},.26,28));
+    plant(b,rod([[0,.02,0,.024,0],[0,.065,0,.022,0],...[0,1,2].map(k=>[Math.cos(k*2.094)*.024,.115,Math.sin(k*2.094)*.024,.034,1]),[0,.15,0,.032,2]],[0x9c7c46,0xdab878,0xf3e2b8],9,8),VM(),scatter(r,.133,900,(u,p)=>p.y>-bot+.06),{lean:.09,size:.14});b.rotation.z=.85;b.position.y=.1;g.add(b)},
+  /* mpox, 200 x 250 nm: a rounded brick, its skin covered with short winding ridges */
+  pox(g,n){const r=u=>Math.pow(Math.pow(Math.abs(u.x)/1.66,2.4)+Math.pow(Math.abs(u.y)/1.3,2.4)+Math.pow(Math.abs(u.z)/1.15,2.4),-1/2.4)*(1+.012*n3(u.x*2,u.y*2,u.z*2)),B=[];
+    scatter(r,.105,2600).forEach(({p,n:N})=>{let t=V3(vr()-.5,vr()-.5,vr()-.5).cross(N).normalize(),q=p.clone(),bend=(vr()-.5)*.9,c=vr()<.3?2:1,m=4+Math.floor(vr()*4);for(let k=0;k<m;k++){const u=q.clone().normalize(),h=r(u)+.008;B.push([u.x*h,u.y*h,u.z*h,.041,c]);t.applyAxisAngle(u,bend);t.addScaledVector(u,-t.dot(u)).normalize();q.addScaledVector(t,.042)}});
+    solid(g,ballSurf(n,B,r,[0x6b3a22,0xb07048,0xc48a5e],.048,.34),VM({roughness:.58},.24,24));g.rotation.z=.2},
+  /* enterovirus A71, 30 nm: bare protein. A star-shaped mesa on each 5-fold axis, the canyon around it, a three-bladed rise on each 3-fold axis */
+  picorna(g,n){const five=ICO.v,three=ICO.f3;solid(g,capsid(n,.043,.075,u=>{const a=ang(u,five),b=ang(u,three);return 1.58+.15*bell(a,.09,.13)-.1*bell(a,.34,.08)+.1*bell(b,.13,.15)-.05*bell(b,0,.05)-.05*bell(a,0,.035)},byH(1.49,1.76),ramp([0x7a2a45,0xae4464,0xcb6c7c,0xdf9d92]),.24,.28),VM({},.2,24))},
+  /* hepatitis A, 27 nm: smoother and more angular, no canyon */
+  picorna2(g,n){const five=ICO.v,three=ICO.f3;solid(g,capsid(n,.045,.074,u=>{const a=ang(u,five),b=ang(u,three);return 1.53+.13*bell(a,.05,.2)-.035*bell(a,0,.05)+.035*bell(b,.16,.09)-.05*bell(b,0,.09)},byH(1.5,1.72),ramp([0x94602a,0xb98338,0xcfa04c,0xdcb668]),.19,.3),VM({},.2,24))},
+  /* rotavirus, 75 nm: a smooth wheel-like shell (T = 13) with 132 channels and 60 short VP4 spikes standing beside the 5-fold axes */
+  rota(g,n){const {P}=net(3,1),five=ICO.v;solid(g,capsid(n,.042,.066,u=>{const a=ang(u,P);return 1.47-.17*bell(a,0,.062)+.025*bell(a,.13,.05)},byH(1.33,1.5),ramp([0x35285f,0x6a5aa8,0x9384c8,0xb9acdc]),.17,.24),VM({},.2,24));
+    const ch=P.filter(q=>{const a=ang(q,five);return a>.2&&a<.4}).sort((a,b)=>ang(a,five)-ang(b,five)).slice(0,60);
+    plant(g,rod([[0,.04,0,.05,0],[.01,.1,0,.046,0],[-.01,.16,0,.044,0],[.028,.22,0,.042,1],[-.03,.225,0,.042,1],[.04,.28,0,.042,1],[-.042,.285,0,.042,1],[.034,.33,0,.036,2],[-.034,.335,0,.036,2]],[0x9a5a78,0xd08a9a,0xf0c5bb],12,14),VM(),ch.map(c=>({p:c.clone().multiplyScalar(1.4),n:c.clone()})),{lean:.03,size:.05})}
+};
+function buildVirus(kind){vKind=kind}
+function makeVirus(kind){const lite=!HQ;
+  if(vObj){vS.remove(vObj);vObj.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose();o.isInstancedMesh&&o.dispose()})}
+  vr=vSeed([...kind].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7));vKind=kind;vMade=kind+HQ;vR.shadowMap.enabled=vKey.castShadow=!lite;const g=new THREE.Group(),w=new THREE.Group();GERM[kind](w,lite?48:innerWidth<760?68:84);g.add(w);vObj=g;vS.add(g)}
+function virusFrame(dt,now){if(!vKind)return;if(vMade!==vKind+HQ)makeVirus(vKind);vObj.rotation.y+=dt*.22;vObj.rotation.x=.12+Math.sin(now/4200)*.16;vMotes.rotation.z+=dt*.012;vR.render(vS,vC)}
 function sizeVirus(){const box=$("vbox");if(!box)return;const w=box.clientWidth,h=box.clientHeight;if(!w)return;vR.setSize(w,h,false);vC.aspect=w/h;vC.updateProjectionMatrix()}
 
 /* ================= real towns from OpenStreetMap (© OpenStreetMap contributors, ODbL) =================
@@ -4676,7 +4777,7 @@ function updateTownNames(now){if(now-TX.t<250)return;TX.t=now;const c=town.cam.p
 function clearTownNames(){TX.lbl.forEach(s=>{town.scene.remove(s);s.material.map.dispose();s.material.dispose()});TX.lbl.clear();TX.list=[]}
 // "walk here" button on the map: nearest district town or capital under the camera
 let walkT=0,walkTo=null;
-function updateWalkBtn(now){if(now-walkT<300)return;walkT=now;const b=$("walk");if(!b)return;let best=null;const dd=camera.position.distanceTo(controls.target),tg=controls.target;
+function updateWalkBtn(now){if(now-walkT<300)return;walkT=now;const b=$("walk");if(!b)return;if(SCOPE==="as"){b.hidden=true;return}let best=null;const dd=camera.position.distanceTo(controls.target),tg=controls.target;
   if(mode!=="city"&&dd<.16&&!fly){let bd=Math.max(.018,dd*.35);if(TL.tw)TL.tw.forEach((w,i)=>{const d=Math.hypot(w[0]-tg.x,w[1]-tg.z);if(d<bd){bd=d;best={w:i}}});TOWNC.forEach((c,i)=>{const w=toW(c[0],c[1]),d=Math.hypot(w[0]-tg.x,w[1]-tg.z);if(d<bd){bd=d;best={i}}})}
   if(best){const m=best.w!=null?TL.idx.w[best.w]:null;if(m){best.i=provAt(m[0],m[1]);if(best.i<0)best=null}if(best)b.textContent=t("walkIn")+" "+(m?(lang==="th"?m[2]:m[3]):pname(P[best.i].n))}
   walkTo=best;if(b.hidden!==!best)b.hidden=!best}
@@ -4996,7 +5097,8 @@ let newsBudget=0;
 function emitFor(s,isB){return ev=>{
   const tag=isB?` <span style="color:var(--cmp)">(${nm(s.d)})</span>`:"";
   if(ev.type==="arrive"){
-    if(mode!=="city"&&(ev.from!=null))addArc(ev.from,ev.to,isB?0xb691ff:0xff4a30);
+    if(mode!=="city"&&ev.from!=null&&(SCOPE!=="as"||P[ev.from].cc!==P[ev.to].cc))addArc(ev.from,ev.to,isB?0xb691ff:0xff4a30);
+    if(SCOPE==="as"&&ev.from!=null&&P[ev.from].cc===P[ev.to].cc)return; // inside a country: the map shows it
     if(newsBudget<=0)return;newsBudget--;
     if(ev.from!=null)news("spread",t("nwSpread"),(lang==="th"?`เชื้อเดินทางจาก${pname(P[ev.from].n)}ถึง${pname(P[ev.to].n)}`:`Spread from ${pname(P[ev.from].n)} to ${pname(P[ev.to].n)}`)+tag);
     else news("first",t("nwFirst"),(lang==="th"?`พบผู้ป่วยรายแรกใน${pname(P[ev.to].n)}`:`First case in ${pname(P[ev.to].n)}`)+tag);
@@ -5005,7 +5107,7 @@ function emitFor(s,isB){return ev=>{
     if(newsBudget<1)return;newsBudget-=1;const cn=lang==="th"?CN_TH[o[0]]:(WORLD.find(c=>c.a===o[0])||{n:o[0]}).n;
     news("import",t("nwImport"),(lang==="th"?`ผู้ป่วยนำเข้าจาก${cn} เข้าทาง${e.th}`:`Imported case from ${cn} via ${e.en}`)+tag,"info");sfx("arrive")}
   else if(ev.type==="mile"){news("mile",t("nwMile"),(lang==="th"?`ผู้ป่วยรายงานสะสมทะลุ ${fmt(ev.v)} ราย`:`Reported cases pass ${fmt(ev.v)}`)+tag,"info");sfx("mile")}
-  else if(ev.type==="provs"){news("mile",t("nwMile"),(ev.v===77?(lang==="th"?"พบผู้ป่วยครบทั้ง 77 จังหวัดแล้ว":"Cases now in all 77 provinces"):(lang==="th"?`พบผู้ป่วยแล้ว ${ev.v} จังหวัด`:`Cases now in ${ev.v} provinces`))+tag,"info");sfx("mile")}
+  else if(ev.type==="provs"){news("mile",t("nwMile"),hitNews(ev.v)+tag,"info");sfx("mile")}
   else if(ev.type==="peak"){news("peak",t("nwPeak"),(lang==="th"?"ผู้ป่วยใหม่ลดลงต่อเนื่อง การระบาดน่าจะผ่านจุดสูงสุดแล้ว":"New cases keep falling. The outbreak has likely peaked.")+tag,"good");sfx("good")}
 }}
 
@@ -5020,7 +5122,7 @@ function resetAll(keepSeed=true){
   if(mode==="cmp")catchB();if(TP)resetTown(townProv);renderAll();scrubUI();if(popTab==="sum")renderSum();
 }
 function selectDisease(d){dzA=d;params.r0=d.r0;params.vac=d.vacc.cov;params.prev=0;seedIdx=null;selected=null;
-  if(dzB===d)dzB=D.find(x=>x!==d&&x.r0>0);buildVirus(d.vs);resetAll(false);renderSheet();renderReal();renderSettings()}
+  if(dzB===d)dzB=D.find(x=>x!==d&&x.r0>0);buildVirus(d.vs);if(SCOPE==="as")calAsia();resetAll(false);renderSheet();renderReal();renderSettings()}
 function setMode(m){endScrub();if(m==="city"&&!TP){enterTown(selected??townProvDefault());return}mode=m;if(m==="cmp")catchB();["sim","cmp","real","city"].forEach(k=>$("m-"+k).setAttribute("aria-pressed",k===m));controls.enabled=m!=="city";ctl2.enabled=m==="city";
   if(m==="real"){running=false}
   applyRenderMode();
@@ -5038,8 +5140,8 @@ function renderMeasures(){
   box.innerHTML=list.map(([k,m])=>{const on=active.find(a=>a.k===k);const cd=cdUntil[k]&&cdUntil[k]>simDay?cdUntil[k]-simDay:0;
     const needSel=m.local&&k==="lock"&&selected==null;const dis=!!on||cd>0||needSel;
     let status=on?`${t("active")} · ${on.until-simDay} ${t("days")}`:cd>0?`${t("cooldown")} ${cd} ${t("days")}`:needSel?t("needSel"):t("ready");
-    if(k==="spray"&&!on&&!cd)status+=selected!=null?` · ${pname(P[selected].n)}`:"";
-    if(k==="lock"&&selected!=null&&!on&&!cd)status+=` · ${pname(P[selected].n)}`;
+    if(k==="spray"&&!on&&!cd)status+=selected!=null?` · ${aname(selected)}`:"";
+    if(k==="lock"&&selected!=null&&!on&&!cd)status+=` · ${aname(selected)}`;
     const w=on?((on.until-simDay)/m.dur*100):cd>0?(100-cd/m.cd*100):0;
     return `<button class="ms${on?" on":""}" data-k="${k}" ${dis?"disabled":""} title="${m["d"+lang]}"><span class="ic">${ICONS[k]||""}</span><strong>${m[lang]}</strong><small>${m["d"+lang]}</small><small class="st">${status}</small><i class="cdbar" style="width:${w}%"></i></button>`}).join("");
   box.querySelectorAll(".ms").forEach(b=>b.onclick=()=>applyMeasure(b.dataset.k));
@@ -5047,17 +5149,17 @@ function renderMeasures(){
 function updateMeasures(){
   $("measures").querySelectorAll(".ms").forEach(b=>{const k=b.dataset.k,m=MEAS[k];const on=active.find(a=>a.k===k);const cd=cdUntil[k]&&cdUntil[k]>simDay?cdUntil[k]-simDay:0;
     const needSel=k==="lock"&&selected==null;b.disabled=!!on||cd>0||needSel;b.classList.toggle("on",!!on);
-    let st=on?`${t("active")} · ${on.until-simDay} ${t("days")}${on.prov!=null?" · "+pname(P[on.prov].n):""}`:cd>0?`${t("cooldown")} ${cd} ${t("days")}`:needSel?t("needSel"):t("ready")+((k==="spray"||k==="lock")&&selected!=null?" · "+pname(P[selected].n):"");
+    let st=on?`${t("active")} · ${on.until-simDay} ${t("days")}${on.prov!=null?" · "+aname(on.prov):""}`:cd>0?`${t("cooldown")} ${cd} ${t("days")}`:needSel?t("needSel"):t("ready")+((k==="spray"||k==="lock")&&selected!=null?" · "+aname(selected):"");
     b.querySelectorAll("small")[1].textContent=st;b.querySelector(".cdbar").style.width=(on?((on.until-simDay)/m.dur*100):cd>0?(100-cd/m.cd*100):0)+"%"})}
 function applyMeasure(k,prov){
   const m=MEAS[k];if(active.find(a=>a.k===k))return;if(cdUntil[k]>simDay)return;
   const p=prov!=null?prov:(m.local||k==="spray")?selected:null;if(k==="lock"&&p==null)return;if(SC)commitScrub();if(m.need(dzA))twin();act("m",k,p??null);
   active.push({k,until:simDay+m.dur,prov:p});cdUntil[k]=simDay+m.dur+m.cd;
-  news("measure",t("nwMeasure"),`${m[lang]}${p!=null?(lang==="th"?" ที่":" in ")+pname(P[p].n):(lang==="th"?" ทั่วประเทศ":" nationwide")}`,"good");sfx("measure");
+  news("measure",t("nwMeasure"),`${m[lang]}${p!=null?(lang==="th"?" ที่":" in ")+aname(p):" "+t("allTh")}`,"good");sfx("measure");
   if(!started&&mode!=="real"){}
   msSig="";renderMeasures();updateDots();renderPcard();
 }
-function expireMeasures(){for(let k=active.length-1;k>=0;k--){if(active[k].until<=simDay){const a=active[k];active.splice(k,1);news("end",t("nwEnd"),`${MEAS[a.k][lang]}${a.prov!=null?" · "+pname(P[a.prov].n):""}`,"info")}}}
+function expireMeasures(){for(let k=active.length-1;k>=0;k--){if(active[k].until<=simDay){const a=active[k];active.splice(k,1);news("end",t("nwEnd"),`${MEAS[a.k][lang]}${a.prov!=null?" · "+aname(a.prov):""}`,"info")}}}
 function renderChart(){
   const cv=$("chart"),dpr=Math.min(devicePixelRatio,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
   const pad={l:46,r:10,t:8,b:20};const mono="11px "+css("--f-mono");g.font=mono;
@@ -5096,14 +5198,14 @@ function renderPcard(){const el=$("pcard");if(selected==null||mode==="city"){el.
   if(mode==="real"){const v=(dzA.hot||{})[p.n];rows+=v!=null?`<dt>${t("phaseTitle")}</dt><dd>${v.toFixed(1)}</dd>`:(dzA.flag||[]).includes(p.n)?`<dt colspan="2" style="grid-column:1/-1;color:var(--amber)">${dzA.flagNote[lang]}</dt>`:`<dt style="grid-column:1/-1">${t("noData")}</dt>`}
   else sims().forEach(s=>{rows+=`<dt>${mode==="cmp"?nm(s.d)+" · ":""}${t("per100k")}</dt><dd>${(s.C[i]/p.N*1e5*s.d.rep).toFixed(1)}</dd>`});if(mode!=="real")rows+=realRow();
   const locked=active.find(a=>a.k==="lock"&&a.prov===i);
-  el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><div class="reg">${RGN[profile(i).region][lang]}</div><h3>${pname(p.n)}</h3></div><button class="btn" id="pclose" style="padding:3px 10px">${t("close")}</button></div>
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><div class="reg">${regT(i)}</div><h3>${pshort(p.n)}</h3></div><button class="btn" id="pclose" style="padding:3px 10px">${t("close")}</button></div>
    <dl class="kv" id="pkv">${rows}</dl>
    ${mode==="real"?"":`<div class="btns">${dzA.r0>0?`<button class="btn danger" id="pseed">${t("seedHere")}</button>`:""}
    ${MEAS.lock.need(dzA)?`<button class="btn" id="plock" ${locked||cdUntil.lock>simDay?"disabled":""}>${t("lockHere")}</button>`:""}
    ${MEAS.spray.need(dzA)?`<button class="btn" id="pspray" ${active.find(a=>a.k==="spray")||cdUntil.spray>simDay?"disabled":""}>${t("sprayHere")}</button>`:""}
-   <button class="btn" id="pcity">${t("enterCity")}</button><button class="btn" id="pzoom">${t("zoom3d")}</button></div>`}`;
+   ${SCOPE==="as"?"":`<button class="btn" id="pcity">${t("enterCity")}</button><button class="btn" id="pzoom">${t("zoom3d")}</button>`}</div>`}`;
   $("pclose").onclick=()=>{selected=null;updateDots();renderPcard();renderMeasures()};
-  if($("pseed"))$("pseed").onclick=()=>{seedIdx=i;resetAll(true);start()};
+  if($("pseed"))$("pseed").onclick=()=>{if(!seedTry(i))return;seedIdx=i;resetAll(true);start()};
   if($("plock"))$("plock").onclick=()=>applyMeasure("lock",i);
   if($("pspray"))$("pspray").onclick=()=>applyMeasure("spray",i);
   if($("pcity"))$("pcity").onclick=()=>enterTown(i);if($("pzoom"))$("pzoom").onclick=()=>{if(mode==="city")setMode("sim");flyToProv(i);news("info",pname(P[i].n),t("zoomHint"),"info")};
@@ -5132,14 +5234,15 @@ function renderReal(){
   const ys=[];for(let y=2016;y<=2025;y++)ys.push(y);const yd=d.years||{};const mx=Math.max(1,...Object.values(yd).map(v=>v[0]));
   h+=`<div class="lbl">${t("yearly")}</div><div class="bars">${ys.map(y=>{const v=yd[y];if(v)use(v[1]);return `<div class="bar${v?"":" none"}"><span>${y}</span><div class="tr${v?"":" none"}">${v?`<i style="width:${v[0]/mx*100}%"></i>`:""}</div><span>${v?fmt(v[0]):t("noYear")}</span></div>`}).join("")}</div>`;
   if(d.phases){use("trends");const pm=Math.max(...d.phases.map(p=>p[1]));h+=`<div class="lbl">${t("phaseTitle")}</div><div class="bars">${d.phases.map(p=>`<div class="bar" style="grid-template-columns:64px minmax(0,1fr) 54px"><span>${p[0]}</span><div class="tr"><i style="width:${p[1]/pm*100}%"></i></div><span>${p[1]}</span></div>`).join("")}</div>`}
-  if(d.hot){h+=`<div class="lbl">${t("hotTitle")}</div><div style="display:flex;flex-direction:column;gap:4px">${Object.entries(d.hot).slice(0,10).map(([n,v])=>`<div class="realrow"><span>${pname(n)}</span><span>${v}</span></div>`).join("")}</div>`}
+  if(d.hot){h+=`<div class="lbl">${t("hotTitle")}</div><div style="display:flex;flex-direction:column;gap:4px">${SCOPE==="as"?topRows():Object.entries(d.hot).slice(0,10).map(([n,v])=>`<div class="realrow"><span>${pname(n)}</span><span>${v}</span></div>`).join("")}</div>`}
   if(d.real&&d.real.length){h+=`<div class="lbl">${t("otherReal")}</div><div style="display:flex;flex-direction:column;gap:4px">${d.real.map(r=>{use(r[2]);return `<div class="realrow"><span>${lang==="en"&&r[3]?r[3]:r[0]}</span><span>${lang==="en"&&r[4]?r[4]:r[1]}</span></div>`}).join("")}</div>`}
   if(d.flagNote)h+=`<p style="font-size:13px">${d.flagNote[lang]}</p>`;
   if(!d.years&&!d.hot&&!(d.real&&d.real.length))h+=`<p class="note">${t("noReal")}</p>`;
   h+=`<p class="note">${t(d.hot?"provAll":"provGrey")}</p>`;
   if(EVENTS[d.id]){h+=`<div class="lbl">${t("evTitle")}</div>`+EVENTS[d.id].map((ev,k)=>{used.set(ev.src.u,ev.src);return `<div class="fact w" style="display:flex;flex-direction:column;gap:8px"><div class="v" style="font-size:13px">${ev[lang]}</div><button class="btn acc" data-ev="${k}" style="align-self:flex-start">${t("evPlay")}</button></div>`}).join("")}
-  {const mx=ORIGINS[0][1];h+=`<div class="lbl">${t("arrTitle")}</div><div class="bars">${ORIGINS.slice(0,10).map(o=>`<div class="bar" style="grid-template-columns:96px minmax(0,1fr) 74px"><span style="font-family:var(--f-body)">${lang==="th"?CN_TH[o[0]]:(WORLD.find(c=>c.a===o[0])||{n:o[0]}).n}</span><div class="tr"><i style="width:${o[1]/mx*100}%;background:linear-gradient(90deg,rgba(255,192,69,.35),#ffc045);box-shadow:0 0 10px rgba(255,192,69,.4)"></i></div><span>${fmtK(o[1])}</span></div>`).join("")}</div><p class="note">${lang==="th"?`รวมทั้งปี ${fmt(ARR_TOTAL)} คน`:`Full-year total ${fmt(ARR_TOTAL)}`} · ${t("impHint")}</p>`;
+  if(SCOPE!=="as"){const mx=ORIGINS[0][1];h+=`<div class="lbl">${t("arrTitle")}</div><div class="bars">${ORIGINS.slice(0,10).map(o=>`<div class="bar" style="grid-template-columns:96px minmax(0,1fr) 74px"><span style="font-family:var(--f-body)">${lang==="th"?CN_TH[o[0]]:(WORLD.find(c=>c.a===o[0])||{n:o[0]}).n}</span><div class="tr"><i style="width:${o[1]/mx*100}%;background:linear-gradient(90deg,rgba(255,192,69,.35),#ffc045);box-shadow:0 0 10px rgba(255,192,69,.4)"></i></div><span>${fmtK(o[1])}</span></div>`).join("")}</div><p class="note">${lang==="th"?`รวมทั้งปี ${fmt(ARR_TOTAL)} คน`:`Full-year total ${fmt(ARR_TOTAL)}`} · ${t("impHint")}</p>`;
    used.set("arr",{t:"Tourism in Thailand: arrivals by nationality 2025 (Wikipedia, from Ministry of Tourism and Sports)",u:"https://en.wikipedia.org/wiki/Tourism_in_Thailand"});used.set("aot",{t:"List of the busiest airports in Thailand, 2023 (Wikipedia)",u:"https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Thailand"})}
+  if(SCOPE==="as"&&d.id==="flu")use("flunet");
   if(used.size)h+=`<div class="src"><div class="lbl">${t("sources")}</div>${[...used.values()].map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`).join("")}</div>`;
   $("p-real").innerHTML=h+"</div>";$("p-real").querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{if(mode!=="sim"&&mode!=="cmp")setMode("sim");playEvent(d.id,+b.dataset.ev)});
 }
@@ -5197,7 +5300,7 @@ function _oldPick(e){const r=canvas.getBoundingClientRect();ptr.x=((e.clientX-r.
 canvas.addEventListener("pointerdown",e=>downAt=[e.clientX,e.clientY]);
 $("walk").onclick=()=>{if(walkTo){sfx("click");enterTown(walkTo.i,walkTo.w)}};
 document.querySelectorAll("#zoomx button").forEach(b=>b.onclick=()=>{setZoomSpeed(+b.dataset.z);sfx("click")});setZoomSpeed(zoomX);$("twback").onclick=()=>{walkBack();sfx("click")};
-canvas.addEventListener("pointerup",e=>{if(mode==="city"||!downAt)return;if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;selected=pick(e);if(selected!=null&&mode==="sim"&&!started&&dzA.r0>0){const q=selected;seedIdx=q;resetAll(true);selected=q}sfx("click");updateDots();renderPcard();renderMeasures()});
+canvas.addEventListener("pointerup",e=>{if(mode==="city"||!downAt)return;if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;selected=pick(e);if(selected!=null&&mode==="sim"&&!started&&dzA.r0>0&&seedTry(selected)){const q=selected;seedIdx=q;resetAll(true);selected=q}sfx("click");updateDots();renderPcard();renderMeasures()});
 canvas.addEventListener("pointermove",e=>{const tip=$("tip");if(mode==="city"||e.pointerType==="touch"){tip.hidden=true;return}const i=pick(e);if(i==null){tip.hidden=true;return}
   const r=stage.getBoundingClientRect();tip.hidden=false;tip.style.left=(e.clientX-r.left)+"px";tip.style.top=(e.clientY-r.top)+"px";
   tip.textContent=mode==="real"?`${pname(P[i].n)}${(dzA.hot||{})[P[i].n]!=null?" · "+dzA.hot[P[i].n]+" / 100k":""}`:`${pname(P[i].n)} · ${fmt(simA.C[i]*dzA.rep)}`});
@@ -5234,8 +5337,8 @@ let acc=0,last=performance.now(),uiT=0,fpsN=0,fpsT=0,fpsDone=location.hash==="#h
 try{const q=localStorage.getItem("c3dq");if(q==="l"){HQ=false;fpsDone=true}else if(q==="h")fpsDone=true}catch(e){}
 let bootN=0;function loop(now){if(bootN<4){bootN++;if(bootN===1&&window.BOOT)BOOT.step(3);if(bootN<3){last=now;requestAnimationFrame(loop);return}if(bootN===4){introT0=null;if(window.BOOT)BOOT.done();firstLook()}}const dt=Math.min(.1,(now-last)/1000);last=now;
   if(running){
-    if(mode==="city"){acc+=dt*({2:1,8:2,20:6}[params.spd]||2)/24;let n=Math.min(40,Math.round(acc*TPD));acc-=n/TPD;for(let k=0;k<n;k++)townStep()}
-    else{acc+=dt*params.spd;let n=Math.floor(acc);acc-=n;n=Math.min(n,6);
+    if(mode==="city"){acc+=dt*({.2:1,1:2,5:6}[params.spd]||2)/24;let n=Math.min(40,Math.round(acc*TPD));acc-=n/TPD;for(let k=0;k<n;k++)townStep()}
+    else{acc+=dt*params.spd;let n=Math.floor(acc);acc-=n;dayRing(params.spd<=1?acc:0);n=Math.min(n,6);
       for(let k=0;k<n;k++){newsBudget=Math.min(3,newsBudget+.35);advance();if(!running)break}
       if(simA.day>=730){running=false;renderPlay()}}
     uiT+=dt;if(uiT>.25){uiT=0;if(mode!=="city")updateDots();renderHUD();renderClock();renderMeasures();renderChart();if(selected!=null&&mode!=="city"&&mode!=="real"){const kv=$("pkv");if(kv){let r=`<dt>${t("pop")}</dt><dd>${fmt(P[selected].N)}</dd>`;sims().forEach(s=>{r+=`<dt>${mode==="cmp"?nm(s.d)+" · ":""}${t("per100k")}</dt><dd>${(s.C[selected]/P[selected].N*1e5*s.d.rep).toFixed(1)}</dd>`});kv.innerHTML=r+realRow()}}}}
@@ -5243,17 +5346,17 @@ let bootN=0;function loop(now){if(bootN<4){bootN++;if(bootN===1&&window.BOOT)BOO
   else{keysMove(dt);if(!updateFly(now)&&!mapIntro(now))controls.update();else mapDirty=true;
     // zoomed in close: keep the orbit centre on the ground and never let the camera sink below the (height-exaggerated) terrain
     if(TGRID){const tg=controls.target,dd0=camera.position.distanceTo(tg);if(dd0<2.5){const th=terrainAtW(tg.x,tg.z);if(Math.abs(th-tg.y)>1e-6){tg.y+=(th-tg.y)*.3;mapDirty=true}
-      const cp=camera.position,m=Math.max(.0007,dd0*.14),gh=Math.max(terrainAtW(cp.x,cp.z),terrainAtW(cp.x*.5+tg.x*.5,cp.z*.5+tg.z*.5));if(cp.y<gh+m){cp.y=gh+m;camera.lookAt(tg);mapDirty=true}}}uiState();updateArcs(now);updateWorldLabels(now);{const dd=camera.position.distanceTo(controls.target);{const k=sm(.12,.9,dd);scene.fog.near=dd*(3.2-.8*k);scene.fog.far=(dd*55+.25)*(1-k)+(dd*7+40)*k}clouds.material.opacity=sm(35,150,dd)*.35;worldPatch.visible=dd<180;if(clouds.material.opacity>.01&&clouds.material.alphaMap){clouds.material.alphaMap.offset.x+=dt*.0006;mapDirty=true}const nr=Math.max(.00004,dd*.02);if(Math.abs(camera.near-nr)>nr*.1){camera.near=nr;camera.far=Math.max(60,dd*9+60);camera.updateProjectionMatrix()}
-      if(provBorders)provBorders.material.opacity=.42*sm(.42,.8,dd);updateCity3D(dt);updateWalkBtn(now)}
+      const cp=camera.position,m=Math.max(.0007,dd0*.14),gh=Math.max(terrainAtW(cp.x,cp.z),terrainAtW(cp.x*.5+tg.x*.5,cp.z*.5+tg.z*.5));if(cp.y<gh+m){cp.y=gh+m;camera.lookAt(tg);mapDirty=true}}}uiState();updateArcs(now);updateWorldLabels(now);{const dd=camera.position.distanceTo(controls.target);{const k=sm(.12,.9,dd);scene.fog.near=dd*(3.2-.8*k);scene.fog.far=(dd*55+.25)*(1-k)+(dd*7+40)*k}clouds.material.opacity=sm(35,150,dd)*(SCOPE==="as"?.08:.35);worldPatch.visible=dd<180;if(clouds.material.opacity>.01&&clouds.material.alphaMap){clouds.material.alphaMap.offset.x+=dt*.0006;mapDirty=true}const nr=Math.max(.00004,dd*.02);if(Math.abs(camera.near-nr)>nr*.1){camera.near=nr;camera.far=Math.max(60,dd*9+60);camera.updateProjectionMatrix()}
+      if(provBorders)provBorders.material.opacity=.42*sm(.42,.8,dd);updateCity3D(dt);updateWalkBtn(now);asiaTick(dd)}
     if(lockG.children.length){const pulse=.75+.25*Math.sin(now/260);lockG.children.forEach(g=>g.children.forEach(l=>l.material.opacity=pulse));mapDirty=true}
     if(mapDirty||arcs.length||ripples.length){renderer.render(scene,camera);mapDirty=false}}
   compassTick(now);{const o=$("osmc"),v=mode!=="-";/* rivers and coast on the country map are OSM data too */if(o&&o.hidden===v)o.hidden=!v}
-  if(vObj&&!$("pop").hidden&&!$("p-info").hidden){vObj.rotation.y+=dt*.35;vObj.rotation.x=Math.sin(now/3000)*.3;vMotes.rotation.z+=dt*.02;vR.render(vS,vC)}
+  if(!$("pop").hidden&&!$("p-info").hidden)virusFrame(dt,now);
   if(!fpsDone&&HQ&&!document.hidden){fpsT+=dt;fpsN++;if(fpsT>5){fpsDone=true;if(fpsN/fpsT<22){setQuality(false,false);news("info",t("nwMeasure"),t("autoLow"),"info")}}}
   requestAnimationFrame(loop)}
 
 
-document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{if(mode!=="sim"&&mode!=="cmp"&&mode!=="real")setMode("sim");flyTo(b.dataset.v)});
+document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{if(mode!=="sim"&&mode!=="cmp"&&mode!=="real")setMode("sim");viewTo(b.dataset.v)});
 /* ================= what the measures did, going back in time, saved runs, the summary, real data for every province =================
    patched in by patch_play.py, right before v9_ui.js. The disease model is the same; only its random numbers come from a seed now
    (one per day and province), so a run can be repeated exactly: that is what "without measures", rewinding and result codes rest on. */
@@ -5317,19 +5420,19 @@ function savedLine(){const q=saved();return q?`<div class="saved">${uic("shield"
 function wave(h){let a=0,mx=0,at=0;for(let i=0;i<h.length;i++){a+=h[i];if(i>=7)a-=h[i-7];const v=a/Math.min(7,i+1);if(v>mx){mx=v;at=i}}return {mx,at,now:h.length?a/Math.min(7,h.length):0}}
 function sumCheck(){if(mode==="city")return;const d=simA.day,w=RUN.sum?null:wave(simA.hist);const over=w&&(d>=365||d>=40&&w.mx>=5&&w.now<w.mx*.04&&d-w.at>14);if(over||d>=730){RUN.sum=d;running=false;renderPlay();showTab("sum")}}
 const monthOf=(d,z)=>MONTHS[lang][Math.min(11,Math.floor((((d+day0(z))%365)/365)*12))];
-function figures(s){const w=wave(s.hist),r=repOf(s),z=s.d;return [[t("reported"),fmt(r)+" "+t("ppl")],...(z.rep<1?[[t("trueI"),"~"+fmt(sum(s.C))+" "+t("ppl")]]:[]),...(z.cfr?[[t("deaths"),fmt(r*z.cfr)+" "+t("ppl")]]:[]),[t("sPeak"),w.mx>=1&&w.at>s.hist.length-6?t("sRising"):w.mx>=1?`${dayN(w.at+1)} (${monthOf(w.at,z)}) · ${fmt(w.mx)} ${t("perDay")}`:"–"],[t("provs"),s.provHit+"/77"]]}
+function figures(s){const w=wave(s.hist),r=repOf(s),z=s.d;return [[t("reported"),fmt(r)+" "+t("ppl")],...(z.rep<1?[[t("trueI"),"~"+fmt(sum(s.C))+" "+t("ppl")]]:[]),...(z.cfr?[[t("deaths"),fmt(r*z.cfr)+" "+t("ppl")]]:[]),[t("sPeak"),w.mx>=1&&w.at>s.hist.length-6?t("sRising"):w.mx>=1?`${dayN(w.at+1)} (${monthOf(w.at,z)}) · ${fmt(w.mx)} ${t("perDay")}`:"–"],[t("provs"),hitT(s)]]}
 function topProv(s,n=5){return P.map((p,i)=>[i,s.C[i]*s.d.rep]).sort((a,b)=>b[1]-a[1]).slice(0,n).filter(q=>q[1]>=.5)}
-const actList=()=>RUN.acts.filter(a=>a[1]==="m").map(a=>`${MEAS[a[2]][lang]} · ${a[3]!=null?pname(P[a[3]].n):t("allTh")} · ${dayN(a[0])}`);
+const actList=()=>RUN.acts.filter(a=>a[1]==="m").map(a=>`${MEAS[a[2]][lang]} · ${a[3]!=null?aname(a[3]):t("allTh")} · ${dayN(a[0])}`);
 let sumMsg="";
 function renderSum(){const box=$("p-sum");if(!simA)return;let h="";
   if(simA.day<1)h+=`<p class="note">${t("sumNone")}</p>`;
   else{const S=sims();h+=S.map(s=>`<div><h2 class="sumh">${nm(s.d)}</h2><p class="sub">${dayN(s.day)}${s.d.r0>0?` · ${t("sFrom")} ${pname(P[seedNow()].n)}`:""}</p><dl class="figs">${figures(s).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>`).join("");
     if(mode!=="cmp"){const q=saved(),A=actList();
       h+=`<div class="lbl">${t("sWhat")}</div>`+(q?`<div class="cmpbars"><div><span>${t("noAct")}</span><i style="width:100%;background:rgba(255,255,255,.4)"></i><b>${fmt(q.b)}</b></div><div><span>${t("withAct")}</span><i style="width:${Math.max(1,Math.min(100,100-q.p))}%"></i><b>${fmt(q.b-q.n)}</b></div></div><p class="sub">${effect()}${q.ok&&shift()?"<br>"+shift():""}${!q.ok&&shift()?"<br>"+t("shSame"):""}</p><ul class="acts">${A.map(a=>`<li>${a}</li>`).join("")}</ul>`:`<p class="note">${t("sNoAct")}</p>`);
-      const T=topProv(simA);if(T.length)h+=`<div class="lbl">${t("sTop")}</div><div class="bars">${T.map(([i,v])=>`<div class="bar wide"><span>${pname(P[i].n)}</span><div class="tr"><i style="width:${v/T[0][1]*100}%"></i></div><span>${fmt(v)}</span></div>`).join("")}</div><p class="sub">${t("sTopN")}</p>`;
+      const T=SCOPE==="as"?topCountry(simA,8):topProv(simA);if(T.length)h+=`<div class="lbl">${t("sTop")}</div><div class="bars">${T.map(([i,v])=>`<div class="bar wide"><span>${aname(i)}</span><div class="tr"><i style="width:${v/T[0][1]*100}%"></i></div><span>${fmt(v)}</span></div>`).join("")}</div><p class="sub">${t("sTopN")}</p>`;
       h+=`<div class="btns"><button class="btn acc" id="sKeep">${t("sKeep")}</button><button class="btn" id="sPic">${t("sPic")}</button><button class="btn" id="sCopy">${t("sCopy")}</button></div>`}
     h+=`<p class="note">${t("sNote")}</p>`}
-  const L=kept();h+=`<div id="sPicBox"></div><p class="sub" id="sMsg" role="status">${sumMsg}</p><div class="lbl">${t("sKept")}</div>`+(L.length?`<div class="keptl">${L.map((q,k)=>`<div><button class="btn" data-open="${k}">${nm(D.find(d=>d.id===q.o.d))} · ${dayN(q.o.n)}<small>${q.o.s!=null?pname(P[q.o.s].n)+" · ":""}${q.o.a.filter(a=>a[1]==="m").length} ${t("measures")}</small></button><button class="btn x" data-del="${k}" aria-label="${t("sDel")}" title="${t("sDel")}">×</button></div>`).join("")}</div><p class="sub">${t("sKeptW")}</p>${L.length>1?`<button class="btn" id="sAll">${t("sAll")}</button>`:""}`:`<p class="sub">${t("sKeptNo")}</p>`)+(OLD?`<button class="btn" id="sOld">${t("oOpenL")}</button>`:"")+
+  const L=kept();h+=`<div id="sPicBox"></div><p class="sub" id="sMsg" role="status">${sumMsg}</p><div class="lbl">${t("sKept")}</div>`+(L.length?`<div class="keptl">${L.map((q,k)=>`<div><button class="btn" data-open="${k}">${nm(D.find(d=>d.id===q.o.d))} · ${dayN(q.o.n)}<small>${q.o.w==="as"?t("vAsia")+" · ":q.o.s!=null?pname(TH_SET.P[q.o.s].n)+" · ":""}${q.o.a.filter(a=>a[1]==="m").length} ${t("measures")}</small></button><button class="btn x" data-del="${k}" aria-label="${t("sDel")}" title="${t("sDel")}">×</button></div>`).join("")}</div><p class="sub">${t("sKeptW")}</p>${L.length>1?`<button class="btn" id="sAll">${t("sAll")}</button>`:""}`:`<p class="sub">${t("sKeptNo")}</p>`)+(OLD?`<button class="btn" id="sOld">${t("oOpenL")}</button>`:"")+
     `<div class="field"><label for="sCode">${t("sCode")}</label><div class="coder"><textarea id="sCode" rows="2" autocomplete="off" spellcheck="false" placeholder="C3D1…"></textarea><button class="btn" id="sOpen">${t("sOpen")}</button></div></div>`;
   box.innerHTML=`<div class="sumb">${h}</div>`;const say=m=>{sumMsg=m;$("sMsg").textContent=m;setTimeout(()=>{sumMsg=""},50)};
   if($("sKeep"))$("sKeep").onclick=()=>{const c=runCode(),A=kept().map(q=>q.c).filter(x=>x!==c);A.unshift(c);sumMsg=A.length>30?t("sFull"):putKept(A)?t("sOk"):t("sFail");renderSum();sumMsg="";sfx("click")};
@@ -5360,14 +5463,14 @@ function firstLook(){let seen=true,last=null;try{seen=!!localStorage.getItem("c3
 canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();running=false;autoKeep();try{localStorage.setItem("c3dq","l")}catch(x){}const d=$("gone");d.hidden=false;d.querySelector("p").textContent=t("glGone");const b=d.querySelector("button");b.textContent=t("glAgain");b.onclick=()=>location.reload();b.focus()});
 
 /* ---- result codes: what is needed to run the same outbreak again ---- */
-function runCode(n=simA.day){const s=simA,o=[s.d.id,RUN.s,RUN.rs,RUN.r0,RUN.vac,RUN.mob,+RUN.imp,RUN.impS,n,RUN.acts.filter(a=>a[0]<=n),Math.round((n===s.day?repOf(s):sum(s.snap[n].C)*s.d.rep)*10)/10];return "C3D1."+btoa(JSON.stringify(o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function readCode(c){try{const o=JSON.parse(atob(c.slice(5).replace(/-/g,"+").replace(/_/g,"/"))),d=D.find(x=>x.id===o[0]),num=(v,a,b)=>typeof v==="number"&&v>=a&&v<=b,pi=v=>v===null||Number.isInteger(v)&&num(v,0,NP-1),R={r0:[0,18],vac:[0,100],mob:[0,30],imp:[0,1],impS:[0,5]};
+function runCode(n=simA.day){const s=simA,o=[s.d.id,RUN.s,RUN.rs,RUN.r0,RUN.vac,RUN.mob,+RUN.imp,RUN.impS,n,RUN.acts.filter(a=>a[0]<=n),Math.round((n===s.day?repOf(s):sum(s.snap[n].C)*s.d.rep)*10)/10,...(SCOPE==="as"?["as"]:[])];return "C3D1."+btoa(JSON.stringify(o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function readCode(c){try{const o=JSON.parse(atob(c.slice(5).replace(/-/g,"+").replace(/_/g,"/"))),d=D.find(x=>x.id===o[0]),num=(v,a,b)=>typeof v==="number"&&v>=a&&v<=b,pi=v=>v===null||Number.isInteger(v)&&num(v,0,o[11]==="as"?4095:76),R={r0:[0,18],vac:[0,100],mob:[0,30],imp:[0,1],impS:[0,5]};
   if(!d||!pi(o[1])||!num(o[2],0,4294967295)||!num(o[3],...R.r0)||!num(o[4],...R.vac)||!num(o[5],...R.mob)||!num(o[6],...R.imp)||!num(o[7],...R.impS)||!Number.isInteger(o[8])||!num(o[8],0,730)||!Array.isArray(o[9])||o[9].length>2000)return null;
   if(!o[9].every(a=>Array.isArray(a)&&Number.isInteger(a[0])&&num(a[0],0,730)&&(a[1]==="m"?Object.hasOwn(MEAS,a[2])&&pi(a[3]??null)&&(a[2]!=="lock"||a[3]!=null):Object.hasOwn(R,a[1])&&num(a[2],...R[a[1]]))))return null;
-  return {d:d.id,s:o[1],rs:o[2],r0:o[3],vac:o[4],mob:o[5],imp:!!o[6],impS:o[7],n:o[8],a:o[9],k:typeof o[10]==="number"?o[10]:null}}catch(e){return null}}
+  return {d:d.id,s:o[1],rs:o[2],r0:o[3],vac:o[4],mob:o[5],imp:!!o[6],impS:o[7],n:o[8],a:o[9],k:typeof o[10]==="number"?o[10]:null,w:o[11]==="as"?"as":"th"}}catch(e){return null}}
 function kept(){try{const L=JSON.parse(localStorage.getItem("c3druns")||"[]");return (Array.isArray(L)?L:[]).filter(c=>typeof c==="string").map(c=>({c,o:readCode(c)})).filter(q=>q.o)}catch(e){return []}}
 function putKept(A){try{localStorage.setItem("c3druns",JSON.stringify(A));return true}catch(e){return false}}
-function loadRun(o,show=true){hideOld();QUIET=true;try{if(mode!=="sim")setMode("sim");selectDisease(D.find(d=>d.id===o.d));Object.assign(params,{r0:o.r0,vac:o.vac,mob:o.mob,imp:o.imp,impScale:o.impS});seedIdx=o.s;NEXTRS=o.rs;resetAll(true);started=o.n>0;
+function loadRun(o,show=true){hideOld();if(o.w!==SCOPE){if(o.w==="as"&&!AS){loadAsia().then(()=>loadRun(o,show)).catch(()=>{sumMsg=t("sBad");renderSum()});return true}const from=SCOPE;useScope(o.w);flyTo(o.w==="as"?"asia":"th")}QUIET=true;try{if(mode!=="sim")setMode("sim");selectDisease(D.find(d=>d.id===o.d));Object.assign(params,{r0:o.r0,vac:o.vac,mob:o.mob,imp:o.imp,impScale:o.impS});seedIdx=o.s;NEXTRS=o.rs;resetAll(true);started=o.n>0;
     const A=o.a.slice();for(;;){while(A.length&&A[0][0]<=simA.day){const a=A.shift();a[1]==="m"?applyMeasure(a[2],a[3]??undefined):setParam(a[1],a[2])}if(simA.day>=o.n)break;advance()}RUN.sum=simA.day}finally{QUIET=false}
   renderSettings();renderAll();const off=o.k!=null&&Math.abs(repOf(simA)-o.k)>.15;sumMsg=off?t("sOldV"):"";if(show||off)showTab("sum");else closePop();sumMsg="";return !off}
 function sumText(){const f=figures(simA),q=saved(),A=actList();return ["Contagion3D · "+nm(dzA)+(dzA.r0>0?` · ${t("sFrom")} ${pname(P[seedNow()].n)}`:"")+" · "+dayN(simA.day),...f.map(([a,b])=>a+": "+b),...(q?[effect(),...A.map(a=>"- "+a)]:[]),t("sNote"),t("sCodeIs")+" "+runCode()].join("\n")}
@@ -5408,16 +5511,20 @@ function renderHUD(){const h=$("hud"),st=sum;
   if(mode==="real"){const ys=Object.keys(dzA.years||{}).map(Number).sort((a,b)=>b-a),y=ys[0];h.innerHTML=y?`<div class="big">${fmt(dzA.years[y][0])}</div><div class="cap">${t("yearOf")} ${lang==="th"?y+543:y}</div>`:`<div class="cap" style="margin-top:8px">${t("noReal")}</div>`;return}
   const rep=s=>st(s.C)*s.d.rep;
   if(mode==="cmp"){const sig="cmp"+lang+dzA.id+dzB.id;if(h.dataset.cs!==sig||!$("cmpsel")){h.dataset.cs=sig;h.innerHTML=sims().map((s,k)=>`<div class="cmpb${k?" b":""}">${k?`<div class="nm">${uic(dzIcon(s.d),21)}<select id="cmpsel" aria-label="${t("cmpPick")}">${D.filter(x=>x!==dzA&&x.r0>0).map(x=>`<option value="${x.id}" ${x===dzB?"selected":""}>${nm(x)}</option>`).join("")}</select></div>`:""}<div class="big" id="cb${k}"></div><div class="cap"><span id="cc${k}"></span><br>${r0Text(s.d)}</div></div>`).join("");$("cmpsel").onchange=e=>setB(e.target.value)}
-    sims().forEach((s,k)=>{$("cb"+k).textContent=fmt(rep(s));$("cc"+k).textContent=`${t("reported")} · ${s.provHit}/77 ${t("provW")}`});return}
+    sims().forEach((s,k)=>{$("cb"+k).textContent=fmt(rep(s));$("cc"+k).textContent=`${t("reported")} · ${hitT(s)} ${t("provW")}`});return}
   delete h.dataset.cs;
-  const v=rep(simA);h.innerHTML=`<div class="big">${fmt(v)}</div><div class="cap">${t("reported")}${simA.d.rep<1&&simA.day?`<span class="tru">${t("trueI")} ~${(q=>fmt(q>1e4?Math.round(q/1e3)*1e3:q))(sum(simA.C))} ${t("ppl")}</span>`:""}</div><div class="trio">${[[fmt(st(simA.I)*simA.d.rep),t("infNow")],...(simA.d.cfr?[[fmt(v*simA.d.cfr),t("deaths")]]:[]),[simA.provHit+"/77",t("provW")]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>${savedLine()}`}
+  const v=rep(simA);h.innerHTML=`<div class="big">${fmt(v)}</div><div class="cap">${t("reported")}${simA.d.rep<1&&simA.day?`<span class="tru">${t("trueI")} ~${(q=>fmt(q>1e4?Math.round(q/1e3)*1e3:q))(sum(simA.C))} ${t("ppl")}</span>`:""}</div><div class="trio">${[[fmt(st(simA.I)*simA.d.rep),t("infNow")],...(simA.d.cfr?[[fmt(v*simA.d.cfr),t("deaths")]]:[]),[hitT(simA),t("provW")]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>${savedLine()}`}
 // "138 days in", never "วันที่ 138": next to a month that reads as a date. The months are on the axis below
 const dayN=d=>lang==="th"?`ผ่านมา ${d} วัน`:`Day ${d}`,newN=n=>lang==="th"?`ป่วยใหม่ ${fmt(n)} คน/วัน`:`${fmt(n)} new cases/day`;
 function renderClock(){let s;if(mode==="city")s=`${t("sickTown")}`;else{const d=simA.day,n=simA.hist.length?simA.hist[simA.hist.length-1]:0;s=d?`<b>${dayN(d)}</b>`+(mode==="cmp"?"":` · ${newN(n)}`):t("notYet")}
   if($("clock").innerHTML!==s)$("clock").innerHTML=s;renderTimeline()}
-function renderPlay(){$("playbar").style.visibility=mode==="real"?"hidden":"visible";const b=$("play"),idle=!started&&!running&&mode!=="real",tx=(running?t("pause"):started?t("resume"):t("start")).replace(/^[▶❚\s]+/,"");b.innerHTML=uic(running?"pause":"play",idle?22:28)+(idle?`<span>${tx}</span>`:"");b.setAttribute("aria-label",tx);b.title=tx;b.classList.toggle("idle",idle);b.classList.toggle("paused",running);b.disabled=mode==="real";
+// days a second on the country map: slow = 5 seconds a day, normal = 1 second a day, fast = 5 days a second (the town view has its own pace, see loop.js)
+const SPD=[.2,1,5];let ringV=-1;
+// thin ring around the pause button: how much of the day has passed, so slow time does not look stuck
+function dayRing(v){v=Math.round(v*100);if(v!==ringV){ringV=v;$("play").style.setProperty("--d",v+"%")}}
+function renderPlay(){if(!running||mode==="city")dayRing(0);$("playbar").style.visibility=mode==="real"?"hidden":"visible";const b=$("play"),idle=!started&&!running&&mode!=="real",tx=(running?t("pause"):started?t("resume"):t("start")).replace(/^[▶❚\s]+/,"");b.innerHTML=uic(running?"pause":"play",idle?22:28)+(idle?`<span>${tx}</span>`:"");b.setAttribute("aria-label",tx);b.title=tx;b.classList.toggle("idle",idle);b.classList.toggle("paused",running);b.disabled=mode==="real";
   $("snd").querySelector("span").textContent=soundOn?t("soundOn"):t("soundOff");$("snd").setAttribute("aria-pressed",soundOn);$("qual").querySelector("span").textContent=HQ?t("qHi"):t("qLo");$("qual").setAttribute("aria-pressed",HQ);
-  $("speed").innerHTML=`<span class="sl">${t("timeS")}</span>`+[2,8,20].map((v,k)=>`<button data-s="${v}" aria-pressed="${params.spd===v}">${t(["spdS","spdN","spdF"][k])}</button>`).join("");
+  $("speed").innerHTML=`<span class="sl">${t("timeS")}</span>`+SPD.map((v,k)=>`<button data-s="${v}" aria-pressed="${params.spd===v}"${mode==="city"?"":` title="${t(["rateS","rateN","rateF"][k])}"`}>${t(["spdS","spdN","spdF"][k])}</button>`).join("");
   $("speed").querySelectorAll("button").forEach(x=>x.onclick=()=>{params.spd=+x.dataset.s;renderPlay()});
   $("mbtn").innerHTML=mode==="city"?uic(dzIcon(dzA),21)+t("seedShort"):uic("shield",21)+t("tMs");$("hstart").innerHTML=uic("play",21)+t("hstart");uiState()}
 /* the curve is the time line: one point a day, months underneath; hovering reads a day, dragging goes back to it. Dashed = without measures */
@@ -5443,12 +5550,12 @@ $("tl").style.pointerEvents="auto";$("tl").addEventListener("pointermove",e=>{tl
 let uiSig="";
 /* legend of the map colours, with the switch between "sick now" and "total" */
 let hlSig="";
-function heatLegend(){const el=$("heat"),real=mode==="real",none=real&&!dzA.hot;if(!simA)return;const v=real?none?0:Math.max(...Object.values(dzA.hot)):heatMax(simA),num=v>=10?fmt(v):v>=.1?v.toFixed(1):v>0?"<0.1":"0",sig=[mode,lang,HEAT,num,none,dzA.id].join();if(sig===hlSig)return;hlSig=sig;
+function heatLegend(){const el=$("heat"),real=mode==="real",none=real&&!dzA.hot;if(!simA)return;const v=real?none?0:Math.max(...Object.values(dzA.hot)):heatMax(simA),num=v>=10?fmt(v):v>=.1?v.toFixed(1):v>0?"<0.1":"0",sig=[SCOPE,mode,lang,HEAT,num,none,dzA.id].join();if(sig===hlSig)return;hlSig=sig;
   const grey=`<span class="gk${real?"":" p"}"><i></i>${t(real?"hNone":"hPast")}</span>`+(real?"":`<span class="mdl">${t("mdl")}</span>`);
   el.innerHTML=(real?`<b>${t("hReal")}</b>`:`<span class="hsw" role="group" aria-label="${t("hBy")}">${[["now","hNow"],["cum","hCum"]].map(([k,l])=>`<button data-h="${k}" aria-pressed="${HEAT===k}">${t(l)}</button>`).join("")}</span>`)+(none?"":`<span class="ramp"><em>0</em><i></i><em>${num} ${t(!real&&HEAT==="cum"?"hCumU":"hNowU")}</em></span>`)+(real&&dzA.hot?"":grey)+(real&&dzA.flag?`<span class="gk f"><i></i>${t("lgFlag").replace(/^.*?= /,"")}</span>`:"");
   el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{HEAT=b.dataset.h;sfx("click");updateDots();heatLegend()})}
-function uiState(){const dd=camera.position.distanceTo(controls.target),fresh=mode==="sim"&&!started&&dd>9&&introDone&&!fly,seed=seedNow(),sig=[mode,fresh,lang,dzA.id,seed].join();
-  const far=mode==="city"?0:sm(.25,3,dd),st=stage.style,mb=(1-.42*far).toFixed(2);if(stage.dataset.mb!==mb){stage.dataset.mb=mb;st.setProperty("--mb",mb);st.setProperty("--ms",(1-.2*far).toFixed(2));st.setProperty("--mc",(1+.08*far).toFixed(2))}
+function uiState(){const dd=camera.position.distanceTo(controls.target),fresh=mode==="sim"&&!started&&dd>9&&introDone&&!fly,seed=seedNow(),sig=[SCOPE,mode,fresh,lang,dzA.id,seed].join();
+  const far=mode==="city"?0:sm(.25,3,dd)*(SCOPE==="as"?.45:1),st=stage.style,mb=(1-.42*far).toFixed(2);if(stage.dataset.mb!==mb){stage.dataset.mb=mb;st.setProperty("--mb",mb);st.setProperty("--ms",(1-.2*far).toFixed(2));st.setProperty("--mc",(1+.08*far).toFixed(2))}
   const near=dd<1.1,sk=mode==="city"?STK:Math.round(sm(.8,3.6,dd)*8)/8;if(sk!==STK){STK=sk;if(simA)updateDots()}if(stage.classList.contains("near")!==near)stage.classList.toggle("near",near);
   if(sig===uiSig)return;uiSig=sig;stage.classList.toggle("fresh",fresh);tabsFor();stage.classList.toggle("town",mode==="city");stage.classList.toggle("real",mode==="real");stage.classList.toggle("cmp",mode==="cmp");if(mode!=="city")$("twhere").hidden=true;
   const was=!$("hero").hidden;$("hero").hidden=$("rail").hidden=!fresh;$("dzic").innerHTML=uic(dzIcon(dzA),22);$("dzbtn").hidden=mode==="city"&&matchMedia("(max-width:760px)").matches;
@@ -5473,7 +5580,7 @@ function railEnds(){const R=$("rail"),on=!R.hidden;$("railL").hidden=!on||R.scro
   const go=k=>R.scrollBy({left:k*Math.max(240,R.clientWidth*.7),behavior:"smooth"});$("railL").onclick=()=>go(-1);$("railR").onclick=()=>go(1)}
 /* phone menu: buttons that press the desktop ones */
 function openSheet(){const b=(id,cls="")=>{const o=$(id),v=o.querySelector("svg"),s=o.querySelector("span");return `<button class="${cls}" data-for="${id}" ${o.hasAttribute("aria-pressed")?`aria-pressed="${o.getAttribute("aria-pressed")}"`:""}>${v?v.outerHTML:""}${s?s.textContent:o.textContent}</button>`};
-  $("sheetin").innerHTML=`<h3>${t("menuMode")}</h3><div class="two">${["m-sim","m-cmp","m-real","m-city"].map(k=>b(k)).join("")}</div><h3>${t("menuMore")}</h3>${TABS.filter(k=>!$("tb-"+k).hidden).map(k=>b("tb-"+k)).join("")}${mode==="city"?"":`<h3>${t("menuView")}</h3>${[...document.querySelectorAll("#views button")].map(v=>`<button data-view="${v.dataset.v}" style="min-height:50px">${v.textContent}</button>`).join("")}`}<button class="m" data-for="tb-help">${uic("shield",22)}${t("help")}</button><button class="m" data-for="reset">${uic("redo",22)}${t("reset")}</button>`;
+  $("sheetin").innerHTML=`<h3>${t("menuMode")}</h3><div class="two">${["m-sim","m-cmp","m-real","m-city"].filter(k=>!$(k).hidden).map(k=>b(k)).join("")}</div><h3>${t("menuMore")}</h3>${TABS.filter(k=>!$("tb-"+k).hidden).map(k=>b("tb-"+k)).join("")}${mode==="city"?"":`<h3>${t("menuView")}</h3>${[...document.querySelectorAll("#views button")].map(v=>`<button data-view="${v.dataset.v}" style="min-height:50px">${v.textContent}</button>`).join("")}`}<button class="m" data-for="tb-help">${uic("shield",22)}${t("help")}</button><button class="m" data-for="reset">${uic("redo",22)}${t("reset")}</button>`;
   $("sheet").hidden=false;$("menub").setAttribute("aria-expanded",true);$("sheetin").querySelectorAll("button").forEach(x=>x.onclick=()=>{closeSheet();x.dataset.view?document.querySelector(`#views [data-v="${x.dataset.view}"]`).click():$(x.dataset.for).click()});$("sheetin").querySelector("button").focus()}
 function closeSheet(){$("sheet").hidden=true;$("menub").setAttribute("aria-expanded",false)}
 $("menub").onclick=openSheet;$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden){closeSheet();$("menub").focus()}});
@@ -5485,6 +5592,113 @@ function compassTick(now){const [c,g]=viewCam();
   const a=viewAz(),k=Math.round(a*180/Math.PI),b=$("compass"),sig=k+lang+mode+!!turnN;if(sig===cmpA)return;cmpA=sig;b.hidden=Math.abs(k)<12&&!turnN;b.firstElementChild.style.transform=`rotate(${k}deg)`;b.title=t("north");b.setAttribute("aria-label",t("north"))}
 $("compass").onclick=()=>{sfx("click");turnN={t0:performance.now(),a:viewAz(),mode}};
 canvas.addEventListener("pointerdown",()=>{turnN=null});
+
+/* ================= the whole of Asia: the same outbreak model over 826 provinces and states of 51 countries =================
+   patched in by patch_asia.py, right before the page starts. Thailand and Asia are two sets of places for one model: useScope() swaps
+   P (places), NP, W (who travels where), IDX and PBB. The 77 Thai provinces stay the first 77 places in both, so towns, dots and tiles keep working.
+   The disease constants are those of Thailand. What differs per country: how many people take part in transmission (Ne), set so that a country
+   reports as much as it really does compared with Thailand; the season of dengue and flu; and travel across borders.
+   Data: asia/asia.js from tools/build_asia.py, loaded when Asia is opened. */
+const TH_SET={P,NP,W,IDX,PBB},AN={},DKEEP=["hot","hub","years","real","flag","flagNote","phases"];let AS=null,asiaP=null;
+const as=()=>SCOPE==="as",pshort=n=>AN[n]?AN[n].s[lang]:pname(n),cOf=i=>AS.cc[P[i].cc],cname=i=>cOf(i)[lang==="th"?1:2];
+const aname=i=>as()?cname(i):pname(P[i].n);                                   // what a local measure covers: a province, or in Asia a country
+const same=(i,f)=>{if(!as())return f(i);const c=P[i].cc;for(let j=0;j<NP;j++)if(P[j].cc===c)f(j)};
+const regT=i=>as()?cname(i):RGN[profile(i).region][lang];
+function hitC(s){const c=new Set();for(let i=0;i<NP;i++)if(s.first[i]>=0)c.add(P[i].cc);return c.size}
+const hitT=s=>as()?hitC(s)+"/"+AS.cc.length:s.provHit+"/77";
+function hitMile(s){if(!as())return [10,39,77].includes(s.provHit);const n=hitC(s);if([5,10,20,30,40,AS.cc.length].includes(n)&&s.cMile!==n){s.cMile=n;return true}return false}
+const hitNews=v=>as()?(n=>lang==="th"?`พบผู้ป่วยแล้ว ${n} ประเทศ/ดินแดน`:`Cases now in ${n} countries and territories`)(hitC(simA)):v===77?(lang==="th"?"พบผู้ป่วยครบทั้ง 77 จังหวัดแล้ว":"Cases now in all 77 provinces"):(lang==="th"?`พบผู้ป่วยแล้ว ${v} จังหวัด`:`Cases now in ${v} provinces`);
+
+/* ---- texts that read differently at this level ---- */
+Object.assign(TA,{provs:{th:"ประเทศที่พบ",en:"Countries hit"},provW:{th:"ประเทศ",en:"countries"},heroSeed:{th:"เริ่มที่# แตะที่อื่นในเอเชียเพื่อเปลี่ยน",en:"Starts in #. Tap anywhere else in Asia to change it."},allTh:{th:"ทุกประเทศ",en:"every country"},
+ impOn:{th:"เปิดพรมแดน",en:"Open borders"},impScale:{th:"การเดินทางข้ามประเทศ",en:"Travel between countries"},impHint:{th:"ประมาณจากจำนวนนักท่องเที่ยวของแต่ละประเทศ (World Bank) และระยะทาง ไม่ใช่ตารางบินจริง",en:"Estimated from each country's visitor numbers (World Bank) and distance, not from flight schedules."},impNA:{th:"โรคนี้ไม่ติดจากคนสู่คน จึงไม่ข้ามประเทศไปกับคนเดินทาง",en:"This disease does not pass between people, so travellers do not carry it abroad."},
+ provAll:{th:"สีคือค่าเฉลี่ยของทั้งประเทศ แตะบนแผนที่เพื่อดูตัวเลข",en:"Colours are country averages. Tap the map for the number."},provGrey:{th:"โรคนี้ยังไม่มีตัวเลขที่เทียบกันได้ระหว่างประเทศ แผนที่จึงเป็นสีเทา ไม่ได้แปลว่าไม่มีผู้ป่วย",en:"No comparable figures between countries for this disease, so the map is grey. That does not mean there are no cases."},
+ sTop:{th:"ประเทศที่ป่วยมากสุด (คน)",en:"Most cases, by country"},sTopN:{th:"อันดับนี้มาจากแบบจำลอง ขึ้นกับจำนวนประชากรและลำดับที่เชื้อไปถึง ไม่ใช่ความเสี่ยงจริงของประเทศ",en:"This order comes from the model: population and when the disease arrived. It is not a country's real risk."},
+ hReal:{th:"ผู้ป่วยรายงานเฉลี่ยต่อปี",en:"Mean reported cases a year"},realR:{th:"ข้อมูลจริงทั้งประเทศ เฉลี่ยต่อปี ต่อแสนคน",en:"Real data, whole country: mean a year, per 100k"},lockHere:{th:"ปิดประเทศนี้",en:"Close this country"},sprayHere:{th:"พ่นยาทั้งประเทศนี้",en:"Spray in this country"},
+ needSel:{th:"เลือกประเทศบนแผนที่ก่อน",en:"Select a country first"},lgLock:{th:"กรอบฟ้า = ปิดประเทศ",en:"Blue outline = closed country"},hotTitle:{th:"ประเทศที่อุบัติการณ์สูงสุด (เฉลี่ยต่อปี ต่อแสนคน)",en:"Highest-incidence countries (mean a year, per 100k)"},yearly:{th:"ผู้ป่วยรายงานรายปี รวมประเทศที่มีข้อมูล",en:"Reported cases a year, countries with data"},
+ mob:{th:"การเดินทางข้ามจังหวัดหรือรัฐ",en:"Travel between provinces"}});
+const calAsia=()=>{const e=AS.est.includes(dzA.id);TA.calNote=dzA.id==="covid"?{th:"ความหนักของแต่ละประเทศเทียบกับไทยใช้ยอดรายงานปี 2020–2023 ส่วนขนาดของการระบาดเท่ากับปีหลัง ๆ ไม่ใช่ช่วงระบาดใหญ่",en:"How hard each country is hit compared with Thailand comes from cases reported in 2020–2023. The size of the wave is that of recent years, not of the pandemic."}:e?{th:"โรคนี้ไม่มีตัวเลขที่เทียบกันได้ระหว่างประเทศ จึงใช้ค่าของไทยเป็นค่าประมาณ ใช้ดูการแพร่ข้ามพรมแดนได้ แต่ไม่ควรเทียบความหนักระหว่างประเทศ",en:"No comparable figures between countries for this disease, so Thai values stand in as an estimate. Good for watching it cross borders, not for comparing how hard countries are hit."}:{th:"ความหนักของแต่ละประเทศปรับตามยอดที่ประเทศนั้นรายงานจริงเทียบกับไทย ประเทศที่ตรวจน้อยจึงดูเบากว่าความจริง",en:"How hard each country is hit follows what it really reports compared with Thailand, so countries that test little look milder than they are."}};
+const MEAS_TH=Object.fromEntries(["spray","mask","lock"].map(k=>[k,{...MEAS[k]}])),MEAS_AS={spray:{dth:"ประเทศที่เลือก: ลดการแพร่ 65% · ทุกประเทศ: 30%",den:"Selected country: −65% · everywhere: −30%"},mask:{dth:"ลดการแพร่ทุกประเทศ 30% นาน 30 วัน",den:"−30% transmission everywhere for 30 days"},lock:{th:"ปิดประเทศ",en:"Close a country",dth:"ตัดการเดินทางเข้าออก 90% และลดการแพร่ในประเทศ 40%",den:"Cuts travel in and out by 90%, spread inside by 40%"}};
+
+/* ---- loading and unpacking ---- */
+function loadAsia(){return asiaP||(asiaP=new Promise((ok,no)=>{window.C3D_ASIA=d=>{try{unpack(d);ok()}catch(e){no(e)}};tlScript("asia/asia.js",()=>no(new Error("asia.js")))}).catch(e=>{asiaP=null;throw e}))}
+function unpack(d){const q=d.arcs.map(a=>{const o=[];let x=0,y=0;for(let k=0;k<a.length;k+=2){x+=a[k];y+=a[k+1];o.push([x/100,y/100])}return o}),ring=R=>{const o=[];R.forEach(a=>{const L=a>=0?q[a]:q[~a].slice().reverse();for(let k=o.length?1:0;k<L.length;k++)o.push(L[k])});return o};
+  const PA=TH_SET.P.map(p=>({...p,cc:0}));d.u.forEach(([c,en,th,n,x,y,R])=>{const C=d.cc[c],id=C[0]+" "+en,one=en===C[2];PA.push({n:id,N:n,c:[x/100,y/100],p:R.map(ring),cc:c});const s={th:th||en,en};AN[id]={s,th:one?s.th:s.th+" "+C[1],en:one?en:en+", "+C[2]}});
+  const n=PA.length,I={};PA.forEach((p,i)=>I[p.n]=i);const box=p=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;p.p.forEach(r=>r.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}));return [a,b,c,e]};
+  AS={...d,P:PA,NP:n,IDX:I,PBB:PA.map(box),q,W:null,sig:""};AS.CI=Object.fromEntries(d.cc.map((c,k)=>[c[0],k]));travel();strength();delete AS.arcs;delete AS.u}
+
+/* ---- who meets whom: inside a country as in the Thai model (people and distance), across borders by land to near neighbours and by air between hubs ---- */
+const HUB={THA:["Bangkok Metropolis","Phuket","Chiang Mai"],CHN:["Guangdong","Shanghai","Beijing"],IND:["Delhi","Maharashtra","Karnataka"],JPN:["Tokyo","Osaka","Chiba"],IDN:["Jakarta","Bali"],VNM:["Ho Chi Minh City","Hanoi"],PHL:["Metro Manila","Central Visayas"],MYS:["Kuala Lumpur","Selangor"],KOR:["Seoul","Incheon"],PAK:["Sindh","Punjab"],BGD:["Dhaka"],TUR:["Istanbul","Antalya"],IRN:["Tehran"],SAU:["Riyadh","Mecca"],ARE:["Dubai","Abu Dhabi"],MMR:["Yangon"],KHM:["Phnom Penh","Siem Reap"],LAO:["Vientiane"],TWN:["Taipei","Taoyuan"],LKA:["Western"],NPL:["Central Nepal"],KAZ:["Almaty"],UZB:["Tashkent"],GEO:["Tbilisi"],ISR:["Tel Aviv"],IRQ:["Baghdad"],MNG:["Ulaanbaatar"],JOR:["Amman"],LBN:["Beirut"],SYR:["Damascus"],AFG:["Kabul"],OMN:["Muscat"],ARM:["Yerevan"],AZE:["Absheron"],KGZ:["Bishkek"],TJK:["Dushanbe"],YEM:["Aden","Sana"]};
+// share of travel between provinces that goes abroad: visitors a year x 7 days / 365, both ways, over the 8 % of contacts outside the own
+// province (params.mob), halved because visitors mostly meet people of the trade (assumption)
+const VISIT=7/365*2/.08*.5;
+function travel(){const {P:Q,NP:n,cc}=AS,arr=cc.map(c=>AS.arr[c[0]]??c[3]*.01),H=new Float64Array(n);
+  cc.forEach((c,k)=>{const L=[];Q.forEach((p,i)=>p.cc===k&&L.push(i));const h=L.filter(i=>(HUB[c[0]]||[]).some(x=>(AN[Q[i].n]?AN[Q[i].n].s.en:Q[i].n).startsWith(x))),s=L.reduce((a,i)=>a+Q[i].N,0);L.forEach(i=>H[i]=(h.length?.35:1)*Q[i].N/s);h.forEach(i=>H[i]+=.65/h.length)});
+  AS.hub=H;const D=AS.dom=new Float32Array(n*n),X=AS.far=new Float32Array(n*n),x=AS.x=new Float64Array(n),share=cc.map((c,k)=>Q.reduce((a,p)=>a+(p.cc===k?p.N:0),0)),air=Q.map((p,j)=>Math.sqrt(arr[p.cc])*Math.sqrt(cc[p.cc][3])*H[j]);
+  for(let i=0;i<n;i++){const a=Q[i],o=i*n;let sd=0,sl=0,sa=0;const land=[];
+    for(let j=0;j<n;j++){if(i===j)continue;const b=Q[j],dx=(a.c[0]-b.c[0])*.97,dy=a.c[1]-b.c[1],r=dx*dx+dy*dy,g=b.N/(r+.3);if(a.cc===b.cc){D[o+j]=g;sd+=g}else{if(r<30){land.push(j,g);sl+=g}const v=air[j]/(1+Math.sqrt(r)/22);X[o+j]=v;sa+=v}}
+    const c=a.cc,hs=H[i]/(a.N/share[c]);x[i]=Math.min(.3,Math.max(.0008,VISIT*arr[c]/cc[c][3])*Math.min(3,Math.sqrt(hs)));if(sd)for(let j=0;j<n;j++)D[o+j]/=sd;else D[o+i]=1;
+    const kl=sl?.35:0;for(let j=0;j<n;j++)X[o+j]*=(1-kl)/sa;for(let k=0;k<land.length;k+=2)X[o+land[k]]+=kl*land[k+1]/sl}
+  asiaW()}
+// borders open or closed and the travel slider change the share that goes abroad
+// mpox spreads in a small group that travels far more than most (assumption)
+function asiaW(d){const s=(params.imp?params.impScale:.02)*(d&&d.id==="mpox"?8:1),n=AS.NP;if(AS.sig===s)return;AS.sig=s;if(!AS.W)AS.W=Array.from({length:n},()=>new Float64Array(n));for(let i=0;i<n;i++){const w=AS.W[i],o=i*n,k=Math.min(.6,AS.x[i]*s);for(let j=0;j<n;j++)w[j]=(1-k)*AS.dom[o+j]+k*AS.far[o+j]}}
+
+/* ---- how hard each country is hit, compared with Thailand ---- */
+// dengue is caught at home only in the south of China, the south of Taiwan and the south-east of Iran
+const ONLY={dengue:{CHN:["Guangdong","Yunnan","Guangxi","Fujian","Hainan","Zhejiang"],TWN:["Kaohsiung","Tainan","Pingtung"],IRN:["Hormozgan","Sistan","Bushehr"]}},EASTERN=["THA","MMR","LAO","KHM","VNM","MYS","SGP","IDN","PHL","BRN","TLS","CHN","TWN","HKG","MAC","JPN","KOR"];
+function strength(){const {P:Q,cc}=AS;AS.est=D.filter(d=>!AS.rate[d.id]).map(d=>d.id);AS.k={};
+  D.forEach(d=>{const R=AS.rate[d.id],like=["chik","zika"].includes(d.id)?AS.rate.dengue:null,kc=cc.map(([c])=>{if(c==="THA")return 1;if(R)return R[c]!=null?R[c]/R.THA:d.id==="covid"?1:d.id==="dengue"?0:.05;if(like)return like[c]?Math.min(1,like[c]/like.THA):0;if(d.id==="hfmd")return EASTERN.includes(c)?1:.2;return 1});
+    const cap=d.r0>0?.6/d.pool:1e3,on=ONLY[like?"dengue":d.id]||{},m={};cc.forEach(([c,,,pop],k)=>{const L=Q.map((p,i)=>i).filter(i=>Q[i].cc===k),t=on[c]&&L.filter(i=>on[c].some(x=>AN[Q[i].n].s.en.startsWith(x))),s=t&&t.reduce((a,i)=>a+Q[i].N,0);
+      L.forEach(i=>{const own=k===0?((d._||d).hub||{})[Q[i].n]||1:1,v=t?(t.includes(i)?kc[k]*pop/s:0):kc[k];m[Q[i].n]=Math.max(1e-9,Math.min(cap,v*own))})});AS.k[d.id]=m})}
+// the Thai constant for JE gives about 6 times the cases WHO lists for Thailand; here the countries are compared with their WHO numbers
+const LEVEL={je:1/6.2};
+// season of today in each place compared with Thailand's; for diseases caught from animals also the country's level
+function asiaDay(d,day){const k=d.id+day%365;if(AS.dk===k)return AS.dq;AS.dk=k;const pk=AS.peak[["chik","zika"].includes(d.id)?"dengue":d.id],th=season(d,day),f=AS.cc.map(([c],j)=>{let p=pk&&j?pk[c]:null;if(p==null&&j&&d.id==="flu"&&AS.lat[j]>24)p=15;return p==null||!d.amp?1:(1+d.amp*Math.cos(2*Math.PI*(day+day0(d)-p)/365))/th});
+  const a=new Float64Array(AS.NP);const lv=LEVEL[d.id]||1;for(let i=0;i<a.length;i++)a[i]=lv*f[AS.P[i].cc]*(d.r0>0||i<77?1:AS.k[d.id][AS.P[i].n]);return AS.dq=a}
+// what the real-data view shows: country averages on every place of the country
+function realAsia(d){const R=AS.rate[d.id],src={dengue:"odg",measles:"whomeaA",je:"whojeA",rabies:"whorabA",covid:"owidc",mpox:"owidm"}[d.id],o={hot:null,years:null,real:null,flag:null,flagNote:null,phases:null,hub:d.r0>0?AS.k[d.id]:null};
+  if(R){o.hot={};AS.P.forEach(p=>{const v=R[AS.cc[p.cc][0]];if(v!=null)o.hot[p.n]=v});o.years={};for(const y in AS.yrs[d.id])if(AS.yrs[d.id][y])o.years[y]=[AS.yrs[d.id][y],src];
+    o.top=Object.entries(R).sort((a,b)=>b[1]-a[1]).slice(0,12).filter(q=>q[1]>0).map(([c,v])=>[AS.CI[c],v])}
+  return o}
+Object.assign(SRC,{odg:{t:"OpenDengue V1.4, national data 2016–2025 (Clarke et al., Scientific Data 2024, CC BY 4.0)",u:"https://opendengue.org/data.html"},whomeaA:{t:"WHO Global Health Observatory: measles, reported cases",u:"https://ghoapi.azureedge.net/api/WHS3_62"},whojeA:{t:"WHO Global Health Observatory: Japanese encephalitis, reported cases",u:"https://ghoapi.azureedge.net/api/WHS3_42"},whorabA:{t:"WHO Global Health Observatory: human rabies deaths",u:"https://ghoapi.azureedge.net/api/NTD_RAB2"},owidc:{t:"Our World in Data: COVID-19 confirmed cases 2020–2023 (WHO, CC BY 4.0)",u:"https://ourworldindata.org/covid-cases"},owidm:{t:"Our World in Data: mpox confirmed cases 2022–2025 (WHO, CC BY 4.0)",u:"https://ourworldindata.org/mpox"},flunet:{t:"WHO FluNet: laboratory-confirmed influenza by week 2022–2026 (season of each country)",u:"https://www.who.int/tools/flunet"}});
+
+/* ---- switching ---- */
+function useScope(k){if(k===SCOPE)return;endScrub();if(mode==="city")setMode("sim");running=false;const S=k==="as"?AS:TH_SET;
+  D.forEach(d=>{if(k==="as"){d._={};DKEEP.forEach(x=>d._[x]=d[x]);const o=realAsia(d);DKEEP.forEach(x=>d[x]=o[x]??undefined);d.topC=o.top}else if(d._){DKEEP.forEach(x=>d[x]=d._[x]);delete d._;delete d.topC}});
+  for(const m in MEAS_AS)Object.assign(MEAS[m],k==="as"?MEAS_AS[m]:MEAS_TH[m]);
+  SCOPE=k;P=S.P;NP=S.NP;W=S.W;IDX=S.IDX;PBB=S.PBB;AQ=null;simA=simB=BASE=null;SC=null;selected=null;seedIdx=null;started=false;hlSig=uiSig=msSig="";pLbl.forEach(o=>{if(o){scene.remove(o);o.material.map.dispose();o.material.dispose()}});pLbl.length=0;
+  if(k==="as"){calAsia();asiaDraw()}if(AS&&AS.g)AS.g.visible=k==="as";$("m-city").hidden=k==="as";stage.classList.toggle("asia",k==="as");mapDirty=true}
+// the buttons Thailand / Asia / World: the first two also choose where the outbreak runs
+async function viewTo(v){if(v==="asia"&&!as()){const b=document.querySelector('#views [data-v="asia"]');b.classList.add("wait");try{await loadAsia()}catch(e){news("info",t("vAsia"),lang==="th"?"โหลดข้อมูลเอเชียไม่ได้ ตรวจว่ามีโฟลเดอร์ asia อยู่ข้างไฟล์นี้":"Could not load the Asia data. Check that the asia folder is next to this file.","info");b.classList.remove("wait");return}b.classList.remove("wait")}
+  const k=v==="asia"?"as":v==="th"?"th":SCOPE;if(k!==SCOPE){if(simA)keepOld(SC?SC.max:simA.day,null);useScope(k);selectDisease(dzA)}flyTo(v)}
+function asiaView(){const a=camera.aspect||1.5,w=a<.8?46:a<1.25?88:104,tz=a<.8?-6:-11,tx=a<.8?6:-9,f=Math.tan(camera.fov*Math.PI/360),d=Math.max(w/2/(f*a),66/2/f)*1.02;return {p:[tx,d*(a<.8?.95:.86),tz+d*(a<.8?.3:.5)],t:[tx,0,tz]}}
+const seedOK=i=>dzA.r0>0&&simA&&simA.Ne[i]>=20;
+function seedTry(i){if(!as()||seedOK(i))return true;news("info",nm(dzA),lang==="th"?`ไม่มีรายงานการระบาดของโรคนี้ใน${cname(i)} เลือกที่อื่นเป็นจุดเริ่ม`:`No outbreaks of this disease reported in ${cname(i)}. Pick another place to start.`,"info");return false}
+
+/* ---- on the map ---- */
+function asiaDraw(){if(AS.g)return;const g=AS.g=new THREE.Group(),Q=AS.P,pos=[],id=[],Y=.03;
+  AS.lat=AS.cc.map((c,k)=>{let s=0,n=0;Q.forEach(p=>{if(p.cc===k){s+=p.c[1]*p.N;n+=p.N}});return s/n});
+  const area=r=>{let a=0;for(let k=0,j=r.length-1;k<r.length;j=k++)a+=r[j][0]*r[k][1]-r[k][0]*r[j][1];return a/2};
+  Q.forEach((p,i)=>{const R=p.p.map(r=>{const o=r.slice();if(o.length>1&&o[0][0]===o[o.length-1][0]&&o[0][1]===o[o.length-1][1])o.pop();return o}).filter(r=>r.length>2),out=[],hole=[];R.forEach(r=>{(area(r)<0||i<77?out:hole).push(r)});
+    out.forEach(r=>{const h=hole.filter(q=>inRing(q[0][0],q[0][1],r)),v=[r,...h].map(c=>c.map(q=>new THREE.Vector2(q[0],q[1])));if(area(r)<0)v[0].reverse();const all=v.flat();THREE.ShapeUtils.triangulateShape(v[0],v.slice(1)).forEach(f=>f.forEach(k=>{const w=toW(all[k].x,all[k].y);pos.push(w[0],Y,w[1]);id.push(i)}))})});
+  const G=new THREE.BufferGeometry();G.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));G.setAttribute("uid",new THREE.Float32BufferAttribute(id,1));
+  AS.col=new Float32Array(AS.NP*4);AS.tex=new THREE.DataTexture(AS.col,AS.NP,1,THREE.RGBAFormat,THREE.FloatType);AS.tex.minFilter=AS.tex.magFilter=THREE.NearestFilter;AS.tex.needsUpdate=true;
+  const m=new THREE.Mesh(G,new THREE.ShaderMaterial({uniforms:{uT:{value:AS.tex},uN:{value:AS.NP}},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,vertexShader:"attribute float uid;uniform sampler2D uT;uniform float uN;varying vec4 vC;void main(){vC=texture2D(uT,vec2((uid+.5)/uN,.5));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec4 vC;void main(){if(vC.a<.004)discard;gl_FragColor=linearToOutputTexel(vC);}"}));m.renderOrder=2;m.frustumCulled=false;g.add(m);
+  const lines=(L,o)=>{const v=[];L.forEach(a=>{const q=AS.q[a];for(let k=1;k<q.length;k++){const A=toW(...q[k-1]),B=toW(...q[k]);v.push(A[0],Y,A[1],B[0],Y,B[1])}});const s=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(v,3)),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:o,depthTest:false,depthWrite:false}));s.renderOrder=3;s.frustumCulled=false;g.add(s);return s};
+  AS.lin=lines(AS.inner,.2);AS.led=lines(AS.edge,.75);lines(AS.coast,.28);scene.add(g);AS.rings={};
+  // the world outlines have no Thailand (it has its own terrain), so its name is added here
+  const l=plainLabel(""),w=toW(101.2,15.9);l.position.set(w[0],.3,w[1]);l.userData.a="THA";l.userData.en="Thailand";l.userData.tier=2;scene.add(l);cLabels.unshift(l);relabelWorld()}
+function asiaPaint(st,sc){const c=AS.col;for(let i=0;i<NP;i++){const k=st[i],q=sc[i],o=i*4;if(!(k>0)||!q){c[o+3]=0;continue}c[o]=q.r;c[o+1]=q.g;c[o+2]=q.b;c[o+3]=Math.min(.94,.34+k*.66);st[i]=0}AS.tex.needsUpdate=true}
+function asiaRing(i,color,dy){const all=dy<.055,key=(all?"c"+P[i].cc:i)+"|"+color.getHex();if(!AS.rings[key]){const v=[],C=P[i].cc;P.forEach((p,j)=>{if(all?p.cc===C:j===i)p.p.forEach(r=>{for(let k=0;k<r.length;k++){const A=toW(...r[k]),B=toW(...r[(k+1)%r.length]);v.push(A[0],.03,A[1],B[0],.03,B[1])}})});
+    const g=new THREE.Group(),s=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(v,3)),new THREE.LineBasicMaterial({color,transparent:true,depthTest:false,depthWrite:false}));s.renderOrder=4;g.add(s);AS.rings[key]=g}return AS.rings[key]}
+function asiaAt(lon,lat){const i=provAt(lon,lat);if(i>=0)return i;for(let j=77;j<NP;j++){const b=PBB[j];if(lon<b[0]||lon>b[1]||lat<b[2]||lat>b[3])continue;let c=0;P[j].p.forEach(r=>{if(inRing(lon,lat,r))c++});if(c&1)return j}
+  // small islands are hard to hit: the nearest place within half a degree
+  let n=-1,m=.25;for(let j=77;j<NP;j++){const r=(P[j].c[0]-lon)**2+(P[j].c[1]-lat)**2;if(r<m){m=r;n=j}}return n}
+function asiaTick(dd){if(!AS||!AS.g||!as())return;const k=sm(1.5,5,dd);AS.g.visible=k>.01;AS.lin.material.opacity=.34*(1-sm(40,130,dd))+.08;if(provBorders)provBorders.material.opacity*=1-.8*sm(8,40,dd)}
+// country totals for the summary: [a place of the country, cases]
+function topCountry(s,n){const m=new Float64Array(AS.cc.length),r=[];for(let i=0;i<NP;i++){const c=P[i].cc;m[c]+=s.C[i]*s.d.rep;if(r[c]==null)r[c]=i}return [...m].map((v,c)=>[r[c],v]).sort((a,b)=>b[1]-a[1]).slice(0,n).filter(q=>q[1]>=.5)}
+const topRows=()=>dzA.topC.map(([c,v])=>`<div class="realrow"><span>${AS.cc[c][lang==="th"?1:2]}</span><span>${v>=10?Math.round(v):v>=.1?v.toFixed(1):v.toFixed(3)}</span></div>`).join("");
 
 readCols();relabel();selectDisease(D[0]);applyLang();applyRenderMode();setQuality(HQ,false);requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{relabel();relabelWorld()});

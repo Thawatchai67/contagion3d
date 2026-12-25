@@ -7,4 +7,5 @@
 ## แหล่งข้อมูล
 - แผนที่: © OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright
 - ผู้ป่วยรายจังหวัด: TRENDS-Thai (CC BY 4.0) https://doi.org/10.5281/zenodo.20269896
+- เอเชีย: Natural Earth, Wikidata (CC0), World Bank (CC BY 4.0), OpenDengue (CC BY 4.0), WHO GHO / FluNet, Our World in Data (CC BY 4.0)
 - 3D: three.js (MIT)
