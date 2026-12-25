@@ -3089,7 +3089,8 @@ float tmtn(vec2 p,float fw){const mat2 m2=mat2(.8,-.6,.6,.8);float s=0.,b=1.,f=5
 ${SEAGL}${SDFGL}`).replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
   vec4 tTM=texture2D(uTM,vec2((vW.x/${KX.toFixed(6)}+${LON0.toFixed(2)}-${RB.lo0.toFixed(1)})/${(RB.lo1-RB.lo0).toFixed(1)},(${LAT0.toFixed(2)}-vW.z-(${RB.la0.toFixed(1)}))/${(RB.la1-RB.la0).toFixed(1)}));float tRiv=0.;
   vec2 sRUV=vec2((vW.x/${KX.toFixed(6)}+${LON0.toFixed(2)}-${RMB.lo0.toFixed(1)})/${(RMB.lo1-RMB.lo0).toFixed(1)},(${LAT0.toFixed(2)}-vW.z-${RMB.la0.toFixed(1)})/${(RMB.la1-RMB.la0).toFixed(1)});
-  luAll(vW.xz);vec2 sD=gSd;float sLand=mix(texture2D(uRM,sRUV).b,sD.x,sD.y);float sAw=clamp(fwidth(sLand)*.7,.0005,.2);
+  luAll(vW.xz);vec2 sD=gSd;vec2 sI=step(vec2(0.),sRUV)*step(sRUV,vec2(1.));float sIn=sI.x*sI.y; // beside the picture its last pixels would go on for ever: stripes in the sea
+  float sLand=mix(texture2D(uRM,sRUV).b*sIn,sD.x,sD.y);float sAw=clamp(fwidth(sLand)*.7,.0005,.2);
   if(tTM.r<.5&&(tTM.b>.5||uOnly>.5))discard; if(sLand<.502-sAw&&(sD.y<.01||sD.x<.006))discard;
   float sSea=(1.-smoothstep(.502-sAw,.502+sAw,sLand))*step(.01,sD.y),sM=(sD.x-.502)*1740.;
 `).replace("#include <color_fragment>",`#include <color_fragment>
@@ -5148,7 +5149,7 @@ const walkNames=()=>{const out=TX.list.slice();for(const k in WALK.c)out.push(..
 // "where am I": nearest town and distance from the start, with a way back
 function walkWhere(now){const el=$("twhere"),on=mode==="city"&&!!REAL;if(el.hidden===on)el.hidden=!on;if(!on||now-WALK.wT<350)return;WALK.wT=now;const [lon,lat]=walkLL(ctl2.target.x,ctl2.target.z);let best=null,bd=1e9;
   townsOf(townProv).forEach(q=>{const w=TL.idx.w[q[0]],d=Math.hypot((w[0]-lon)*107.5,(w[1]-lat)*110.6);if(d<bd){bd=d;best=q}});const c=TOWNC[townProv]||[999,99],dc=Math.hypot((c[0]-lon)*107.5,(c[1]-lat)*110.6),cap=dc<bd,d=cap?dc:bd,nm=cap?t("townCap"):best?(lang==="th"?best[1]:best[2]):"";
-  const s=nm?(d<1.2?nm:t("near")+" "+nm+" "+(d<10?d.toFixed(1):Math.round(d))+" "+t("km")):"",far=homeDist()>REAL.RT*WS*1.2,sig=s+far+lang;if(sig!==WALK.where){WALK.where=sig;$("twtxt").textContent=s;const b=$("twback");b.textContent=t("goBack");b.hidden=!far;$("twkeys").innerHTML=`<span class="keyc"><i></i><kbd>W</kbd><i></i><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>${t("keysHint")}</span>`}}
+  const s=nm&&d<9e3?(d<1.2?nm:t("near")+" "+nm+" "+(d<10?d.toFixed(1):Math.round(d))+" "+t("km")):"",far=homeDist()>REAL.RT*WS*1.2,sig=s+far+lang;if(sig!==WALK.where){WALK.where=sig;$("twtxt").textContent=s;const b=$("twback");b.textContent=t("goBack");b.hidden=!far;$("twkeys").innerHTML=`<span class="keyc"><i></i><kbd>W</kbd><i></i><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>${t("keysHint")}</span>`}}
 function walkBack(){const m=PL.market||{x:0,z:0},t=ctl2.target,c=town.cam.position;c.x+=m.x-t.x;c.z+=m.z-t.z;t.set(m.x,0,m.z);WALK.last.copy(t)}
 function walkUpdate(now,dt){if(REAL&&WALK.id!==TX.built)walkStart();walkClamp(now);groundUpdate(now,dt);walkWhere(now);if(!REAL)return;walkCells(now);walkBorder()}
 
@@ -5854,7 +5855,7 @@ function abroadShader(sh){const K=KX.toFixed(6),L=LAT0.toFixed(2),esc=q=>q.repla
   sh[F]=sh[F].replace(/float c=texture2D\(uSC,[^;]*;/,"float c=.22;").replace(/float an=smoothstep[^;]*;/,"float an=smoothstep(27.,10.,abs(lat)),mk=0.;").replace(/float mud=smoothstep[^;]*;/,"float mud=0.;");
   rep(F,"if(tTM.r<.5&&(tTM.b>.5||uOnly>.5))discard; if(sLand<.502-sAw&&(sD.y<.01||sD.x<.006))discard;",
    "{vec2 gq=vec2((vW.x+uO.x)/"+K+"+"+LON0.toFixed(2)+","+L+"-(vW.z+uO.y));if(tTM.r>.5&&gq.x>97.&&gq.x<106.&&gq.y>5.&&gq.y<21.){vec2 tu=vec2((gq.x-"+RB.lo0.toFixed(1)+")/"+(RB.lo1-RB.lo0).toFixed(1)+",(gq.y-("+RB.la0.toFixed(1)+"))/"+(RB.la1-RB.la0).toFixed(1)+"),te=vec2(.0016,.0013);if(min(min(texture2D(uTM,tu+te).r,texture2D(uTM,tu-te).r),min(texture2D(uTM,tu+vec2(te.x,-te.y)).r,texture2D(uTM,tu+vec2(-te.x,te.y)).r))>.5)discard;}}");
-  rep(F,"float sLand=mix(texture2D(uRM,sRUV).b,sD.x,sD.y);","float sLand=mix(1.,sD.x,step(.01,sD.y));");
+  rep(F,"float sLand=mix(texture2D(uRM,sRUV).b*sIn,sD.x,sD.y);","float sLand=mix(1.,sD.x,step(.01,sD.y));");
   rep(F,"vec3 tGW=vec3(0.);",`{vec2 q=vec2((vW.x+uO.x)/${K}+${LON0.toFixed(2)},${L}-(vW.z+uO.y)),a=vec2((q.x-69.96)/69.96,(q.y+14.94)/55.02),e=smoothstep(vec2(0.),vec2(.004),a)*smoothstep(vec2(0.),vec2(.004),1.-a);
   vec3 c=mix(texture2D(uW0,vec2((q.x+180.)/360.,(q.y+90.)/180.)).rgb,texture2D(uW1,clamp(a,0.,1.)).rgb,e.x*e.y);c=pow(c,vec3(2.2));float bl=smoothstep(.0,.035,c.b-c.r);vec2 mu=(vW.xz-uMB.xy)*uMB.zw;float mv=texture2D(uLM,clamp(mu,0.,1.)).r,mi=step(0.,mu.x)*step(mu.x,1.)*step(0.,mu.y)*step(mu.y,1.),ma=clamp(fwidth(mv)*.7,.04,.4);
   gL=mix(1.-bl,smoothstep(.5-ma,.5+ma,mv),mi);float fz=max(length(fwidth(vW.xz)),1e-5);
@@ -5892,7 +5893,7 @@ function landBest(i){const c=P[i].c,b=PBB[i];if(!LAND.on){LAND.on=1;tlScript("ma
 /* ---- walking in a town abroad: the way Thai district towns are opened (loadDistrict), from the same squares ---- */
 let TWN={};
 const placeAt=(lon,lat)=>as()?asiaAt(lon,lat):provAt(lon,lat);
-function landTowns(i){if(!TL.idx)return [];const n=TL.idx.w.length,c=TWN[i];if(c&&c.n===n)return c.o;const b=PBB[i],L=[];TL.idx.w.forEach((w,k)=>{if(w[0]>=b[0]&&w[0]<=b[1]&&w[1]>=b[2]&&w[1]<=b[3]&&asiaAt(w[0],w[1])===i)L.push([k,w[2],w[3],(w[5]||0)+w[4]*3e4])});L.sort((x,y)=>y[3]-x[3]);const o=L.slice(0,150);TWN[i]={n,o};return o}
+function landTowns(i){if(!TL.idx)return [];const n=TL.idx.w.length,c=TWN[i];if(c&&c.n===n)return c.o;const b=PBB[i],L=[];TL.idx.w.forEach((w,k)=>{if(w[0]>=b[0]-.2&&w[0]<=b[1]+.2&&w[1]>=b[2]-.2&&w[1]<=b[3]+.2&&asiaAt(w[0],w[1])===i)L.push([k,w[2],w[3],(w[5]||0)+w[4]*3e4])});L.sort((x,y)=>y[3]-x[3]);const o=L.slice(0,150);TWN[i]={n,o};return o}
 function landTown(i){news("info",t("cityLoad"),pname(P[i].n),"info");tileIdx().catch(()=>{});landBest(i).then(q=>{if(!q)throw new Error("no town");return xWait(()=>{if(!as())return null;if(!LAND.sw){if(TL.idx&&(XT.idx||XT.fail)&&!TL.pend)landSwap(true);return undefined}return q.q.at!=null?q.q.at+q.j:undefined},12000)}).then(w=>{if(w!=null&&as())enterTown(i,w)}).catch(e=>{console.warn(e);news("info",t("walkIn"),LAND.fail?t("noMap"):t("walkFail"),"info")})}
 const MUSL=["MYS","BRN","IDN","PAK","BGD","MDV","AFG","IRN","IRQ","SAU","YEM","OMN","ARE","QAT","BHR","KWT","SYR","JOR","TUR","AZE","KAZ","KGZ","TJK","TKM","UZB","PSX","PSE"];
 function landProfile(i){const p=P[i],c=cOf(i)[0],b=PBB[i],hot=Math.abs(p.c[1])<13;return {n:p.n,i,region:hot?"south":"cen",coast:false,river:null,industry:false,muslim:MUSL.includes(c),urban:p.N/Math.max(.05,(b[1]-b[0])*(b[3]-b[2]))>4e6?3:p.N>3e6?2:1,lmk:null,mountains:false,crop:null}}
